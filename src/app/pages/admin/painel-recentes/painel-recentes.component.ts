@@ -35,6 +35,9 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
 
   private readonly qtdRecentes = 3;
 
+  private bandas: Banda[] = [];
+  private albuns: Album[] = [];
+
   bandasRecentes: Banda[] = [];
   albunsRecentes: Album[] = [];
   musicasRecentes: Musica[] = [];
@@ -57,6 +60,7 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: bandas => {
+          this.bandas = bandas;
           this.bandasRecentes = bandas.slice(0, this.qtdRecentes);
           this.carregarAlbunsEMusicas();
         },
@@ -73,6 +77,7 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: albuns => {
+          this.albuns = albuns;
           this.albunsRecentes = albuns.slice(0, this.qtdRecentes);
 
           this.musicaService
@@ -87,7 +92,18 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
               next: musicas => {
                 this.musicasRecentes = [...musicas]
                   .sort((a, b) => Number(b.id) - Number(a.id))
-                  .slice(0, this.qtdRecentes);
+                  .slice(0, this.qtdRecentes)
+                  .map(musica => {
+                    const album = this.albuns.find(a => a.id === musica.albumId);
+                    const banda = album
+                      ? this.bandas.find(b => b.id === album.bandaId)
+                      : undefined;
+                    return {
+                      ...musica,
+                      album,
+                      banda
+                    };
+                  });
               },
               error: () => this.notificacao.erro('Erro ao carregar as últimas músicas.')
             });

@@ -88,7 +88,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    this.carregarBandas();
+    this.carregarCadastros();
   }
 
   ngOnDestroy(): void {
@@ -96,7 +96,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  private carregarBandas(): void {
+  private carregarCadastros(): void {
     this.carregando = true;
 
     this.bandaService
@@ -261,7 +261,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
           } else {
             this.notificacao.sucesso('Banda cadastrada com sucesso!');
             this.bandaForm.reset({ anoFormacao: new Date().getFullYear() });
-            this.carregarBandas();
+            this.carregarCadastros();
           }
         },
         error: () => this.notificacao.erro('Erro ao salvar banda.')
@@ -299,7 +299,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
           } else {
             this.notificacao.sucesso('Álbum cadastrado com sucesso!');
             this.albumForm.reset({ anoLancamento: new Date().getFullYear(), tipo: 'COMPLETO' });
-            this.carregarBandas();
+            this.carregarCadastros();
           }
         },
         error: () => this.notificacao.erro('Erro ao salvar álbum.')
@@ -343,7 +343,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
             this.musicaForm.reset({ numeroFaixa: 1, duracaoSegundos: 180, explicito: false });
             this.albunsDaBandaSelecionada = [];
             this.musicaForm.controls.albumId.disable();
-            this.carregarBandas();
+            this.carregarCadastros();
           }
         },
         error: () => this.notificacao.erro('Erro ao salvar música.')

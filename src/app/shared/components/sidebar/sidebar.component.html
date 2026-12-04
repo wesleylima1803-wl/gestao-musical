@@ -8,8 +8,7 @@
 
       @if (getUsuarioLogado(); as usuario) {
         <div class="usuarioInfo">
-          <strong>{{ usuario.nomeCompleto }}</strong>
-          <span class="perfil-badge">{{ usuario.perfil }}</span>
+          <strong>{{ usuario.nomeCompleto }} <span class="perfil-badge">{{ usuario.perfil }}</span></strong>
         </div>
       }
     </div>

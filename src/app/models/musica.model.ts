@@ -1,3 +1,6 @@
+import { Album } from './album.model';
+import { Banda } from './banda.model';
+
 export interface Musica {
   id: string;
   albumId: string;
@@ -5,4 +8,6 @@ export interface Musica {
   duracaoSegundos: number;
   numeroFaixa: number;
   explicito: boolean;
+  album?: Album;
+  banda?: Banda;
 }

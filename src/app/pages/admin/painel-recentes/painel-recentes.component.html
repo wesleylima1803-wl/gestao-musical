@@ -78,10 +78,12 @@
             <mat-card class="item-card" (click)="editarItem('musica', musica.id)">
               <mat-card-header>
                 <mat-card-title>{{ musica.titulo }}</mat-card-title>
-                <mat-card-subtitle>{{ musica.titulo }} — {{ musica.albumId }}</mat-card-subtitle>
+                <mat-card-subtitle>
+                  Faixa #{{ musica.numeroFaixa }} — {{ musica.album?.titulo ?? 'Álbum não encontrado' }}
+                </mat-card-subtitle>
               </mat-card-header>
               <mat-card-content>
-                <span class="info-extra">Faixa {{ musica.numeroFaixa }}</span>
+                <span class="info-extra">Banda: {{ musica.banda?.nome ?? 'Banda não encontrada' }}</span>
                 <mat-icon class="icone-editar">edit</mat-icon>
               </mat-card-content>
             </mat-card>
