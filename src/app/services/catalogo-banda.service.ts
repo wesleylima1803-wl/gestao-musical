@@ -31,7 +31,7 @@ export class CatalogoBandaService {
     return of([...this.bandas]).pipe(delay(500));
   }
 
-  getById(id: string): Banda | undefined {
+  getPorId(id: string): Banda | undefined {
     return this.bandas.find(b => b.id === id);
   }
 

@@ -7,14 +7,14 @@ export class AuthService {
   private readonly usuariosLista: Usuario[] = [
     {
       id: '1',
-      nomeCompleto: 'Administrador',
+      nomeCompleto: 'José',
       email: 'admin@admin.com',
       senha: '123',
       perfil: 'ADMINISTRADOR'
     },
     {
       id: '2',
-      nomeCompleto: 'Usuário Comum',
+      nomeCompleto: 'Consumidor',
       email: 'user@user.com',
       senha: '123',
       perfil: 'COMUM'

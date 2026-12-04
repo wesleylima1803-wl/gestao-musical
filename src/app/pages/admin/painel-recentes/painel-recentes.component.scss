@@ -2,34 +2,44 @@
   margin-bottom: 24px;
 
   h1 {
-    margin: 0 0 4px 0;
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+    font-weight: 600;
   }
 
   p {
     margin: 0;
-    color: #555;
+    color: rgba(0, 0, 0, 0.7);
   }
+}
+
+.descricao-subtitulo {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
 }
 
 .loading-container {
   display: flex;
   justify-content: center;
+  align-items: center;
   padding: 48px 0;
 }
 
-.secoes-grid {
+.section-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  align-items: start;
 }
 
-.secao {
+.section {
   h2 {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 16px 0;
-    font-size: 1.2rem;
+    margin: 0 0 14px;
+    font-size: 1.15rem;
+    font-weight: 600;
   }
 }
 
@@ -45,34 +55,40 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
   }
 
   mat-card-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 8px;
+    padding-top: 8px;
   }
 }
 
 .info-extra {
-  font-size: 0.85rem;
-  color: #666;
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.68);
 }
 
 .icone-editar {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
-  color: #666;
+  font-size: 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  opacity: 0.7;
 }
 
 .vazio {
-  color: #777;
-  font-style: italic;
+  margin: 0;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 0.9rem;
 }
 
-.edit-description{
-  color: red;
+@media (max-width: 1024px) {
+  .section-grid {
+    grid-template-columns: 1fr;
+  }
 }

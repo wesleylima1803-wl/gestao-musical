@@ -17,14 +17,17 @@
     <mat-nav-list class="nav-links">
       @if (ehAdmin()) {
         <a mat-list-item routerLink="/admin/painel-recentes" routerLinkActive="link-ativo">
+          <mat-icon matListItemIcon>tab_recent</mat-icon>
           <span matListItemTitle>Painel de Recentes</span>
         </a>
 
         <a mat-list-item routerLink="/admin/central-cadastros" routerLinkActive="link-ativo">
+          <mat-icon matListItemIcon>add</mat-icon>
           <span matListItemTitle>Central de Cadastros</span>
         </a>
 
         <a mat-list-item routerLink="/consumidor/catalogo-bandas" routerLinkActive="link-ativo">
+          <mat-icon matListItemIcon>menu_book</mat-icon>
           <span matListItemTitle>Catálogo Geral</span>
         </a>
       } @else {

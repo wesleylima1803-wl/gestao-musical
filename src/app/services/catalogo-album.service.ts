@@ -37,11 +37,11 @@ export class CatalogoAlbumService {
     return of([...this.albuns]).pipe(delay(500));
   }
 
-  getById(id: string): Album | undefined {
+  getPorId(id: string): Album | undefined {
     return this.albuns.find(a => a.id === id);
   }
 
-  getByBanda(bandaId: string): Album[] {
+  getPorBanda(bandaId: string): Album[] {
     return this.albuns.filter(a => a.bandaId === bandaId);
   }
 

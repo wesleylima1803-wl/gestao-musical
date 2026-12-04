@@ -52,11 +52,11 @@ export class CatalogoMusicaService {
     return of([...this.musicas]).pipe(delay(500));
   }
 
-  getById(id: string): Musica | undefined {
+  getPorId(id: string): Musica | undefined {
     return this.musicas.find(m => m.id === id);
   }
 
-  getByAlbum(albumId: string): Musica[] {
+  getPorAlbum(albumId: string): Musica[] {
     return this.musicas.filter(m => m.albumId === albumId);
   }
 

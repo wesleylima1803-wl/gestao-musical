@@ -3,6 +3,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
 import { CatalogoGeralComponent } from './pages/admin/catalogo-geral/catalogo-geral.component';
 import {CentralCadastrosComponent} from "./pages/admin/central-cadastros/central-cadastros.component";
+import {PainelRecentesComponent} from "./pages/admin/painel-recentes/painel-recentes.component";
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -13,7 +14,7 @@ export const routes: Routes = [
     children: [
       {
         path: 'admin/painel-recentes',
-        component: CatalogoGeralComponent
+        component: PainelRecentesComponent
       },
       {
         path: 'admin/central-cadastros',

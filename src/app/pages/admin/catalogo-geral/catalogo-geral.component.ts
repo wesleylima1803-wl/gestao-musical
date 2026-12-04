@@ -93,26 +93,26 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
   }
 
   getBandaNome(bandaId: string): string {
-    return this.bandaService.getById(bandaId)?.nome ?? '';
+    return this.bandaService.getPorId(bandaId)?.nome ?? '';
   }
 
   getTituloAlbum(albumId: string): string {
-    return this.albumService.getById(albumId)?.titulo ?? '';
+    return this.albumService.getPorId(albumId)?.titulo ?? '';
   }
 
   getNomeDaBandaporAlbum(albumId: string): string {
-    const album = this.albumService.getById(albumId);
+    const album = this.albumService.getPorId(albumId);
     if (!album)
       return '';
-    return this.bandaService.getById(album.bandaId)?.nome ?? '';
+    return this.bandaService.getPorId(album.bandaId)?.nome ?? '';
   }
 
   getQuantidadeAlbuns(bandaId: string): number {
-    return this.albumService.getByBanda(bandaId).length;
+    return this.albumService.getPorBanda(bandaId).length;
   }
 
   getQuantidadeMusicas(albumId: string): number {
-    return this.musicaService.getByAlbum(albumId).length;
+    return this.musicaService.getPorAlbum(albumId).length;
   }
 
   editarBanda(bandaId: string): void {
@@ -157,7 +157,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       .subscribe(exclusaoConfirmada => {
         if (!exclusaoConfirmada) return;
 
-        const albunsDaBanda = this.albumService.getByBanda(banda.id);
+        const albunsDaBanda = this.albumService.getPorBanda(banda.id);
         albunsDaBanda.forEach(album => this.musicaService.excluirPorAlbum(album.id));
         this.albumService.excluirPorBanda(banda.id);
 
