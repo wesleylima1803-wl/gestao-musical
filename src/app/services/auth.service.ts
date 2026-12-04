@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map, timer } from 'rxjs';
+import { Observable, delay, map, of } from 'rxjs';
 import { Usuario } from '../models/usuario.model';
 
 @Injectable({ providedIn: 'root' })
@@ -8,24 +8,24 @@ export class AuthService {
     {
       id: '1',
       nomeCompleto: 'Administrador',
-      email: 'admin@musica.com',
+      email: 'admin@admin.com',
       senha: '123',
       perfil: 'ADMINISTRADOR'
     },
     {
       id: '2',
-      nomeCompleto: 'Usuário Comum', 
-      email: 'user@musica.com',
+      nomeCompleto: 'Usuário Comum',
+      email: 'user@user.com',
       senha: '123',
       perfil: 'COMUM'
     }
   ];
 
-  private usuarioSubject = new BehaviorSubject<Usuario | null>(null);
-  usuarioLogado$ = this.usuarioSubject.asObservable();
+  private usuarioAtual: Usuario | null = null;
 
   login(email: string, senha: string): Observable<Usuario> {
-    return timer(600).pipe(
+    return of(undefined).pipe(
+      delay(500),
       map(() => {
         const usuario = this.usuariosLista.find(
           u => u.email.toLowerCase() === email.trim().toLowerCase() && u.senha === senha
@@ -35,21 +35,25 @@ export class AuthService {
           throw new Error('Login inválido.');
         }
 
-        this.usuarioSubject.next(usuario);
+        this.usuarioAtual = usuario;
         return usuario;
       })
     );
   }
 
   logout(): void {
-    this.usuarioSubject.next(null);
+    this.usuarioAtual = null;
   }
 
   estaAutenticado(): boolean {
-    return this.usuarioSubject.value !== null;
+    return this.usuarioAtual !== null;
   }
 
   ehAdmin(): boolean {
-    return this.usuarioSubject.value?.perfil === 'ADMINISTRADOR';
+    return this.usuarioAtual?.perfil === 'ADMINISTRADOR';
+  }
+
+  getUsuarioLogado(): Usuario | null {
+    return this.usuarioAtual;
   }
 }

@@ -1,4 +1,4 @@
-import { Album } from './album.model';
+import {Album} from "./album.model";
 
 export interface Banda {
   id: string;
@@ -8,5 +8,5 @@ export interface Banda {
   paisOrigem: string;
   biografia: string;
   imagemPromocionalUrl: string;
-  albuns: Album[];
+  album?: Album[];
 }

@@ -1,13 +1,12 @@
 <mat-sidenav-container class="layout-container">
 
   <mat-sidenav #sidenav mode="side" [opened]="true" class="sidebar">
-
     <div class="sidebar-header">
       <div class="marca">
         <h2>Sistema Musical</h2>
       </div>
 
-      @if (usuario$ | async; as usuario) {
+      @if (getUsuarioLogado(); as usuario) {
         <div class="usuarioInfo">
           <strong>{{ usuario.nomeCompleto }}</strong>
           <span class="perfil-badge">{{ usuario.perfil }}</span>
@@ -16,53 +15,45 @@
     </div>
 
     <mat-nav-list class="nav-links">
-      @if (usuario$ | async; as usuario) {
+      @if (ehAdmin()) {
+        <a mat-list-item routerLink="/admin/painel-recentes" routerLinkActive="link-ativo">
+          <span matListItemTitle>Painel de Recentes</span>
+        </a>
 
-        @if (usuario.perfil === 'ADMINISTRADOR') {
-          <a mat-list-item routerLink="/admin/painel-recentes" routerLinkActive="link-ativo">
-            <span matListItemTitle>Painel de Recentes</span>
-          </a>
+        <a mat-list-item routerLink="/admin/central-cadastros" routerLinkActive="link-ativo">
+          <span matListItemTitle>Central de Cadastros</span>
+        </a>
 
-          <a mat-list-item routerLink="/admin/central-cadastros" routerLinkActive="link-ativo">
-            <span matListItemTitle>Central de Cadastros</span>
-          </a>
+        <a mat-list-item routerLink="/consumidor/catalogo-bandas" routerLinkActive="link-ativo">
+          <span matListItemTitle>Catálogo Geral</span>
+        </a>
+      } @else {
+        <a mat-list-item routerLink="/consumidor/catalogo-bandas" routerLinkActive="link-ativo">
+          <mat-icon matListItemIcon>groups</mat-icon>
+          <span matListItemTitle>Catálogo de Bandas</span>
+        </a>
 
-          <a mat-list-item routerLink="/consumidor/catalogo-bandas" routerLinkActive="link-ativo">
-            <span matListItemTitle>Catálogo Geral</span>
-          </a>
-
-        } @else {
-          <a mat-list-item routerLink="/consumidor/catalogo-bandas" routerLinkActive="link-ativo">
-            <mat-icon matListItemIcon>groups</mat-icon>
-            <span matListItemTitle>Catálogo de Bandas</span>
-          </a>
-
-          <a mat-list-item routerLink="/consumidor/catalogo-albuns" routerLinkActive="link-ativo">
-            <mat-icon matListItemIcon>album</mat-icon>
-            <span matListItemTitle>Álbuns</span>
-          </a>
-        }
-
+        <a mat-list-item routerLink="/consumidor/catalogo-albuns" routerLinkActive="link-ativo">
+          <mat-icon matListItemIcon>album</mat-icon>
+          <span matListItemTitle>Catálogo de Álbuns</span>
+        </a>
       }
     </mat-nav-list>
 
     <div class="sidebar-footer">
-      <button color="red" class="btn-sair" (click)="sair()">
+      <button mat-button color="warn" (click)="sair()">
         Sair
       </button>
     </div>
   </mat-sidenav>
 
   <mat-sidenav-content class="conteudo-principal">
-    @if (carregando$ | async) {
-      <mat-progress-bar mode="indeterminate" class="barra-progresso"></mat-progress-bar>
-    }
-
     <div class="controle-menu">
       <button mat-icon-button (click)="sidenav.toggle()" aria-label="Abrir ou fechar menu">
         <mat-icon>menu</mat-icon>
       </button>
     </div>
+
     <main class="area-pagina">
       <router-outlet></router-outlet>
     </main>

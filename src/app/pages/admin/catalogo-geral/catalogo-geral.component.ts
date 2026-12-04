@@ -1,7 +1,6 @@
-import { Component, DestroyRef, OnInit, inject } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subject, finalize, takeUntil } from 'rxjs';
 
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatCardModule } from '@angular/material/card';
@@ -11,22 +10,21 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { Banda } from '../../../models/banda.model';
+import { Album } from '../../../models/album.model';
+import { Musica } from '../../../models/musica.model';
 
-import {
-  AlbumComBanda,
-  CatalogoService,
-  MusicaComContexto
-} from '../../../services/catalogo.service'
-
+import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
+import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
+import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
 import { NotificacaoService } from '../../../services/notificacao.service';
+import { AuthService } from '../../../services/auth.service';
 import { DeleteConfirmacaoComponent } from '../../../shared/components/delete-confirmacao/delete-confirmacao.component';
-import {DuracaoPipe} from "../../../shared/pipes/formatar-duracao.pipe";
+import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
 
 @Component({
   selector: 'app-catalogo-geral',
   standalone: true,
   imports: [
-    AsyncPipe,
     MatTabsModule,
     MatCardModule,
     MatButtonModule,
@@ -38,72 +36,145 @@ import {DuracaoPipe} from "../../../shared/pipes/formatar-duracao.pipe";
   templateUrl: './catalogo-geral.component.html',
   styleUrl: './catalogo-geral.component.scss'
 })
-
-export class CatalogoGeralComponent implements OnInit {
-  private catalogoService = inject(CatalogoService);
+export class CatalogoGeralComponent implements OnInit, OnDestroy {
+  private bandaService = inject(CatalogoBandaService);
+  private albumService = inject(CatalogoAlbumService);
+  private musicaService = inject(CatalogoMusicaService);
   private notificacao = inject(NotificacaoService);
   private router = inject(Router);
   private dialog = inject(MatDialog);
-  private destroyRef = inject(DestroyRef);
+  private authService = inject(AuthService);
+  private destroy$ = new Subject<void>();
 
-  bandas$ = this.catalogoService.bandas$;
-  albuns$ = this.catalogoService.albuns$;
-  musicas$ = this.catalogoService.musicas$;
-  carregando$ = this.catalogoService.carregando$;
+  bandas: Banda[] = [];
+  albuns: Album[] = [];
+  musicas: Musica[] = [];
+  carregando = false;
 
   ngOnInit(): void {
-    this.catalogoService
-      .getAllBandas()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe();
+    this.carregarDados();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  carregarDados(): void {
+    this.carregando = true;
+
+    this.bandaService
+      .getAll()
+      .pipe(
+        finalize(() => (this.carregando = false)),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(bandas => {
+        this.bandas = bandas;
+      });
+
+    this.albumService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(albuns => {
+        this.albuns = albuns;
+      });
+
+    this.musicaService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(musicas => {
+        this.musicas = musicas;
+      });
+  }
+
+  ehAdmin(): boolean {
+    return this.authService.ehAdmin();
+  }
+
+  getBandaNome(bandaId: string): string {
+    return this.bandaService.getById(bandaId)?.nome ?? '';
+  }
+
+  getTituloAlbum(albumId: string): string {
+    return this.albumService.getById(albumId)?.titulo ?? '';
+  }
+
+  getNomeDaBandaporAlbum(albumId: string): string {
+    const album = this.albumService.getById(albumId);
+    if (!album)
+      return '';
+    return this.bandaService.getById(album.bandaId)?.nome ?? '';
+  }
+
+  getQuantidadeAlbuns(bandaId: string): number {
+    return this.albumService.getByBanda(bandaId).length;
+  }
+
+  getQuantidadeMusicas(albumId: string): number {
+    return this.musicaService.getByAlbum(albumId).length;
   }
 
   editarBanda(bandaId: string): void {
-    if (!bandaId) return;
+    if (!this.ehAdmin() || !bandaId)
+      return;
     this.router.navigate(['/admin/central-cadastros'], {
       queryParams: { tipo: 'banda', id: bandaId }
     });
   }
 
   editarAlbum(albumId: string): void {
-    if (!albumId) return;
+    if (!this.ehAdmin() || !albumId)
+      return;
     this.router.navigate(['/admin/central-cadastros'], {
       queryParams: { tipo: 'album', id: albumId }
     });
   }
 
   editarMusica(musicaId: string): void {
-    if (!musicaId) return;
+    if (!this.ehAdmin() || !musicaId)
+      return;
     this.router.navigate(['/admin/central-cadastros'], {
       queryParams: { tipo: 'musica', id: musicaId }
     });
   }
 
   excluirBanda(banda: Banda): void {
+    if (!this.ehAdmin())
+      return;
+
     const dialogRef = this.dialog.open(DeleteConfirmacaoComponent, {
-      width: '500px',
+      width: '600px',
       data: {
-        titulo: 'Excluir',
-        mensagem: `Deseja excluir a banda "${banda.nome}" e todos os seus álbuns/músicas?`
+        titulo: 'Excluir Banda',
+        mensagem: `Deseja excluir a banda ${banda.nome} e todos os seus álbuns/músicas?`
       }
     });
 
-    dialogRef.afterClosed()
-      .pipe(takeUntilDestroyed(this.destroyRef))
+    dialogRef
+      .afterClosed()
+      .pipe(takeUntil(this.destroy$))
       .subscribe(exclusaoConfirmada => {
-        if (!exclusaoConfirmada)
-          return;
+        if (!exclusaoConfirmada) return;
 
-        this.catalogoService
-          .excluirBanda(banda.id)
-          .pipe(takeUntilDestroyed(this.destroyRef))
+        const albunsDaBanda = this.albumService.getByBanda(banda.id);
+        albunsDaBanda.forEach(album => this.musicaService.excluirPorAlbum(album.id));
+        this.albumService.excluirPorBanda(banda.id);
+
+        this.bandaService
+          .excluir(banda.id)
+          .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
+            this.carregarDados();
             this.notificacao.sucesso('Banda excluída com sucesso!');
           });
       });
   }
 
-  excluirAlbum(album: AlbumComBanda): void {
+  excluirAlbum(album: Album): void {
+    if (!this.ehAdmin())
+      return;
+
     const dialogRef = this.dialog.open(DeleteConfirmacaoComponent, {
       width: '500px',
       data: {
@@ -112,39 +183,47 @@ export class CatalogoGeralComponent implements OnInit {
       }
     });
 
-    dialogRef.afterClosed()
-      .pipe(takeUntilDestroyed(this.destroyRef))
+    dialogRef
+      .afterClosed()
+      .pipe(takeUntil(this.destroy$))
       .subscribe(exclusaoConfirmada => {
-        if (!exclusaoConfirmada)
-          return;
+        if (!exclusaoConfirmada) return;
 
-        this.catalogoService
-          .excluirAlbum(album.bandaId, album.id)
-          .pipe(takeUntilDestroyed(this.destroyRef))
+        this.musicaService.excluirPorAlbum(album.id);
+
+        this.albumService
+          .excluir(album.id)
+          .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
+            this.carregarDados();
             this.notificacao.sucesso('Álbum excluído com sucesso!');
           });
       });
   }
 
-  excluirMusica(musica: MusicaComContexto): void {
+  excluirMusica(musica: Musica): void {
+    if (!this.ehAdmin())
+      return;
+
     const dialogRef = this.dialog.open(DeleteConfirmacaoComponent, {
-      width: '500px',
+      width: '600px',
       data: {
-        titulo: 'Excluir',
+        titulo: 'Excluir Música',
         mensagem: `Deseja excluir a música "${musica.titulo}"?`
       }
     });
 
-    dialogRef.afterClosed()
-      .pipe(takeUntilDestroyed(this.destroyRef))
+    dialogRef
+      .afterClosed()
+      .pipe(takeUntil(this.destroy$))
       .subscribe(exclusaoConfirmada => {
         if (!exclusaoConfirmada) return;
 
-        this.catalogoService
-          .excluirMusica(musica.albumId, musica.id)
-          .pipe(takeUntilDestroyed(this.destroyRef))
+        this.musicaService
+          .excluir(musica.id)
+          .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
+            this.carregarDados();
             this.notificacao.sucesso('Música excluída com sucesso!');
           });
       });

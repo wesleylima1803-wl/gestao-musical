@@ -1,40 +1,40 @@
 import { Component, inject } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 import { AuthService } from '../../../services/auth.service';
-import { CatalogoService } from '../../../services/catalogo.service';
+import { Usuario } from '../../../models/usuario.model';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
   imports: [
-    AsyncPipe,
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
     MatSidenavModule,
     MatListModule,
     MatIconModule,
-    MatButtonModule,
-    MatProgressBarModule
+    MatButtonModule
   ],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })
 export class SidebarComponent {
   private authService = inject(AuthService);
-  private catalogoService = inject(CatalogoService);
   private router = inject(Router);
 
-  usuario$ = this.authService.usuarioLogado$;
-  carregando$ = this.catalogoService.carregando$;
+  getUsuarioLogado(): Usuario | null {
+    return this.authService.getUsuarioLogado();
+  }
+
+  ehAdmin(): boolean {
+    return this.authService.ehAdmin();
+  }
 
   sair(): void {
     this.authService.logout();

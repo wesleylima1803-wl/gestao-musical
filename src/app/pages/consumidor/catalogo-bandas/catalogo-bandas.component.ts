@@ -2,58 +2,53 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { combineLatest, map } from 'rxjs';
+import { map } from 'rxjs';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { AlbumComBanda, CatalogoService } from '../../../services/catalogo.service';
-import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
+import { CatalogoService } from '../../../services/catalogo.service';
 
 @Component({
-  selector: 'app-catalogo-albuns',
+  selector: 'app-catalogo-bandas',
   standalone: true,
   imports: [
     AsyncPipe,
-    DuracaoPipe,
     MatCardModule,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule
   ],
-  templateUrl: './catalogo-albuns.component.html',
-  styleUrl: './catalogo-albuns.component.scss'
+  templateUrl: './catalogo-bandas.component.html',
+  styleUrl: './catalogo-bandas.component.scss'
 })
-export class CatalogoAlbunsComponent implements OnInit {
+export class CatalogoBandasComponent implements OnInit {
   private catalogoService = inject(CatalogoService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
 
   carregando$ = this.catalogoService.carregando$;
-  albuns$ = this.catalogoService.albuns$;
+  bandas$ = this.catalogoService.bandas$;
 
-
-  albumSelecionado$ = combineLatest([
-    this.catalogoService.albuns$,
-    this.route.paramMap
-  ]).pipe(
-    map(([albuns, params]): AlbumComBanda | null => {
-      const albumId = params.get('albumId');
-      if (!albumId) {
+  detalheBanda$ = this.catalogoService.bandas$.pipe(
+    map(bandas => {
+      const bandaId = this.route.snapshot.paramMap.get('bandaId');
+      if (!bandaId) {
         return null;
       }
 
-      const album = albuns.find(a => a.id === albumId);
-      if (!album) {
+      const banda = bandas.find(b => b.id === bandaId);
+      if (!banda) {
         return null;
       }
 
       return {
-        ...album,
-        musicas: [...album.musicas].sort((a, b) => a.numeroFaixa - b.numeroFaixa)
+        banda,
+        albunsCompletos: banda.albuns.filter(a => a.tipo === 'COMPLETO'),
+        singles: banda.albuns.filter(a => a.tipo === 'SINGLE')
       };
     })
   );
@@ -65,15 +60,15 @@ export class CatalogoAlbunsComponent implements OnInit {
       .subscribe();
   }
 
-  getAlbum(albumId: string): void {
-    this.router.navigate(['/consumidor/albuns', albumId]);
-  }
-
-  getAllAlbums(): void {
-    this.router.navigate(['/consumidor/albuns']);
-  }
-
-  getBanda(bandaId: string): void {
+  abrirBanda(bandaId: string): void {
     this.router.navigate(['/consumidor/bandas', bandaId]);
+  }
+
+  voltarParaBandas(): void {
+    this.router.navigate(['/consumidor/bandas']);
+  }
+
+  abrirAlbum(albumId: string): void {
+    this.router.navigate(['/consumidor/albuns', albumId]);
   }
 }

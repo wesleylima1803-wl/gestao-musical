@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { Subject, finalize, takeUntil } from 'rxjs';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -26,12 +26,12 @@ import { NotificacaoService } from '../../services/notificacao.service';
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-
-export class LoginComponent {
+export class LoginComponent implements OnDestroy {
   private formBuilder = inject(FormBuilder).nonNullable;
   private authService = inject(AuthService);
   private notificacao = inject(NotificacaoService);
   private router = inject(Router);
+  private destroy$ = new Subject<void>();
 
   carregando = false;
 
@@ -40,8 +40,17 @@ export class LoginComponent {
     senha: ['', [Validators.required]]
   });
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   entrar(): void {
-    if (this.form.invalid || this.carregando) {
+    if (this.carregando) {
+      return;
+    }
+
+    if (this.form.invalid) {
       return;
     }
 
@@ -50,16 +59,17 @@ export class LoginComponent {
     const email = this.form.controls.email.value;
     const senha = this.form.controls.senha.value;
 
-    this.authService.login(email, senha)
+    this.authService
+      .login(email, senha)
       .pipe(
         finalize(() => {
           this.carregando = false;
         }),
+        takeUntil(this.destroy$)
       )
-
       .subscribe({
         next: usuario => {
-          this.notificacao.sucesso(`Bem-vindo(a), ${usuario.nomeCompleto}!`);
+          this.notificacao.sucesso(`Bem vindo(a), ${usuario.nomeCompleto}!`);
 
           if (usuario.perfil === 'ADMINISTRADOR') {
             this.router.navigate(['/admin/painel-recentes']);
@@ -67,9 +77,8 @@ export class LoginComponent {
             this.router.navigate(['/consumidor/catalogo-bandas']);
           }
         },
-
         error: erro => {
-          this.notificacao.erro(erro.message || 'Login inválido.');
+          this.notificacao.erro(erro?.message || 'Login inválido.');
         }
       });
   }

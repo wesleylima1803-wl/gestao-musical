@@ -1,0 +1,113 @@
+.pagina-header {
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 4px 0;
+  }
+
+  p {
+    margin: 0;
+    color: #555;
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.topo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.album-detalhe-card {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.capa-detalhe-img {
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.secao-faixas {
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px 0;
+    font-size: 1.2rem;
+  }
+}
+
+.faixas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.faixa-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.faixa-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.faixa-numero {
+  font-weight: 600;
+  color: #666;
+}
+
+.faixa-titulo {
+  font-weight: 500;
+}
+
+.badge-explicito {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+}
+
+.faixa-duracao {
+  font-variant-numeric: tabular-nums;
+  color: #555;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.item-card.click {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.card-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.itens-vazios {
+  color: #777;
+  font-style: italic;
+}

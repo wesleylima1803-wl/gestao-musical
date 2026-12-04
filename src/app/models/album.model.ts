@@ -1,4 +1,4 @@
-import { Musica } from './musica.model';
+import {Musica} from "./musica.model";
 
 export type TipoAlbum = 'COMPLETO' | 'SINGLE';
 
@@ -9,5 +9,5 @@ export interface Album {
   anoLancamento: number;
   tipo: TipoAlbum;
   imagemCapaUrl: string;
-  musicas: Musica[];
+  musica?: Musica[];
 }

@@ -1,185 +1,236 @@
-<div class="pagina-header">
-  <h1>Central de Cadastros</h1>
-  <p>Cadastre ou edite bandas, álbuns e músicas do catálogo.</p>
-</div>
+<section class="central-cadastros-container">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Central de Cadastros</h1>
+      <p>Cadastre ou edite bandas, álbuns e músicas do catálogo.</p>
+    </div>
 
-<mat-tab-group [(selectedIndex)]="abaAtual">
-  <mat-tab [label]="idBandaEdit ? 'Editar Banda' : 'Nova Banda'">
-    <mat-card class="form-card">
-      <form [formGroup]="bandaForm" (ngSubmit)="salvarBanda()" class="form-grid">
-        <mat-form-field>
-          <mat-label>Nome da Banda</mat-label>
-          <input matInput formControlName="nome" />
-        </mat-form-field>
+    @if (idBandaEdit || idAlbumEdit || idMusicaEdit) {
+      <button mat-stroked-button type="button" (click)="cancelarEdicao()">
+        <mat-icon>arrow_back</mat-icon>
+        Voltar ao Catálogo
+      </button>
+    }
+  </header>
 
-        <mat-form-field>
-          <mat-label>Gênero</mat-label>
-          <input matInput formControlName="generoMusical" />
-        </mat-form-field>
+  @if (carregando) {
+    <div class="loading-box">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
 
-        <mat-form-field>
-          <mat-label>Ano de Formação</mat-label>
-          <input matInput type="number" formControlName="anoFormacao" />
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>País de Origem</mat-label>
-          <input matInput formControlName="paisOrigem" />
-        </mat-form-field>
-
-        <mat-form-field class="campo-inteiro">
-          <mat-label>Imagem Promocional</mat-label>
-          <input matInput formControlName="imagemPromocionalUrl" />
-        </mat-form-field>
-
-        <mat-form-field class="campo-inteiro">
-          <mat-label>Biografia</mat-label>
-          <textarea matInput rows="3" formControlName="biografia"></textarea>
-        </mat-form-field>
-
-        <div class="acoes campo-inteiro">
-          @if (idBandaEdit) {
-            <button mat-button type="button" (click)="cancelarEdicao()">Cancelar</button>
-          }
-          <button
-            mat-raised-button
-            color="primary"
-            type="submit"
-            [disabled]="bandaForm.invalid || (carregando$ | async)">
-            @if (carregando$ | async) {
-              <mat-spinner diameter="20"></mat-spinner>
-            } @else {
-              <mat-icon>save</mat-icon>
-              {{ idBandaEdit ? 'Salvar Alterações' : 'Cadastrar Banda' }}
-            }
-          </button>
-        </div>
-      </form>
-    </mat-card>
-  </mat-tab>
-
-  <mat-tab [label]="idAlbumEdit ? 'Editar Álbum' : 'Novo Álbum'">
-    <mat-card class="form-card">
-      <form [formGroup]="albumForm" (ngSubmit)="salvarAlbum()" class="form-grid">
-        <mat-form-field class="campo-inteiro">
-          <mat-label>Banda</mat-label>
-          <mat-select formControlName="bandaId">
-            @if (bandas$ | async; as bandas) {
-              @for (banda of bandas; track banda.id) {
-                <mat-option [value]="banda.id">{{ banda.nome }}</mat-option>
+  <mat-tab-group [(selectedIndex)]="abaAtual">
+    <mat-tab [label]="idBandaEdit ? 'Editar Banda' : 'Nova Banda'">
+      <mat-card class="form-card">
+        <mat-card-content>
+          <form [formGroup]="bandaForm" (ngSubmit)="salvarBanda()" class="form-grid">
+            <mat-form-field>
+              <mat-label>Nome da Banda</mat-label>
+              <input matInput formControlName="nome" placeholder="Ex.: Legião Urbana" />
+              @if (bandaForm.controls.nome.hasError('required') && bandaForm.controls.nome.touched) {
+                <mat-error>Nome é obrigatório.</mat-error>
               }
-            }
-          </mat-select>
-        </mat-form-field>
+            </mat-form-field>
 
-        <mat-form-field>
-          <mat-label>Título do Álbum</mat-label>
-          <input matInput formControlName="titulo" />
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>Ano de Lançamento</mat-label>
-          <input matInput type="number" formControlName="anoLancamento" />
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>Tipo do Álbum</mat-label>
-          <mat-select formControlName="tipo">
-            <mat-option value="COMPLETO">Álbum Completo</mat-option>
-            <mat-option value="SINGLE">Single</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>Capa do Álbum</mat-label>
-          <input matInput formControlName="imagemCapaUrl" />
-        </mat-form-field>
-
-        <div class="acoes campo-inteiro">
-          @if (idAlbumEdit) {
-            <button mat-button type="button" (click)="cancelarEdicao()">Cancelar</button>
-          }
-          <button
-            mat-raised-button
-            color="primary"
-            type="submit"
-            [disabled]="albumForm.invalid || (carregando$ | async)">
-            @if (carregando$ | async) {
-              <mat-spinner diameter="20"></mat-spinner>
-            } @else {
-              <mat-icon>save</mat-icon>
-              {{ idAlbumEdit ? 'Salvar Alterações' : 'Cadastrar Álbum' }}
-            }
-          </button>
-        </div>
-      </form>
-    </mat-card>
-  </mat-tab>
-
-  <mat-tab [label]="idMusicaEdit ? 'Editar Música' : 'Nova Música'">
-    <mat-card class="form-card">
-      <form [formGroup]="musicaForm" (ngSubmit)="salvarMusica()" class="form-grid">
-        <mat-form-field class="campo-inteiro">
-          <mat-label>Selecione a Banda</mat-label>
-          <mat-select formControlName="bandaId" (selectionChange)="aoSelecionarBandaNaMusica($event.value)">
-            @if (bandas$ | async; as bandas) {
-              @for (banda of bandas; track banda.id) {
-                <mat-option [value]="banda.id">{{ banda.nome }}</mat-option>
+            <mat-form-field>
+              <mat-label>Gênero Musical</mat-label>
+              <input matInput formControlName="generoMusical" placeholder="Ex.: Rock Nacional" />
+              @if (bandaForm.controls.generoMusical.hasError('required') && bandaForm.controls.generoMusical.touched) {
+                <mat-error>Gênero musical é obrigatório.</mat-error>
               }
-            }
-          </mat-select>
-        </mat-form-field>
+            </mat-form-field>
 
-        <mat-form-field class="campo-inteiro">
-          <mat-label>Selecione o Álbum</mat-label>
-          <mat-select formControlName="albumId">
-            @for (album of albunsDaBandaSelecionada; track album.id) {
-              <mat-option [value]="album.id">{{ album.titulo }} - ({{ album.anoLancamento }})</mat-option>
-            } @empty {
-              <mat-option disabled>Não há álbuns cadastrados para esta banda no momento.</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
+            <mat-form-field>
+              <mat-label>Ano de Formação</mat-label>
+              <input matInput type="number" formControlName="anoFormacao" />
+              @if (bandaForm.controls.anoFormacao.hasError('required') && bandaForm.controls.anoFormacao.touched) {
+                <mat-error>Ano de formação é obrigatório.</mat-error>
+              }
+              @if (bandaForm.controls.anoFormacao.hasError('min') && bandaForm.controls.anoFormacao.touched) {
+                <mat-error>Ano deve ser a partir de 1900.</mat-error>
+              }
+            </mat-form-field>
 
-        <mat-form-field class="campo-inteiro">
-          <mat-label>Título</mat-label>
-          <input matInput formControlName="titulo" />
-        </mat-form-field>
+            <mat-form-field>
+              <mat-label>País de Origem</mat-label>
+              <input matInput formControlName="paisOrigem" placeholder="Ex.: Brasil" />
+              @if (bandaForm.controls.paisOrigem.hasError('required') && bandaForm.controls.paisOrigem.touched) {
+                <mat-error>País de origem é obrigatório.</mat-error>
+              }
+            </mat-form-field>
 
-        <mat-form-field>
-          <mat-label>Número da Faixa</mat-label>
-          <input matInput type="number" min="1" formControlName="numeroFaixa" />
-        </mat-form-field>
+            <mat-form-field class="campo-largura-total">
+              <mat-label>URL da Imagem Promocional</mat-label>
+              <input matInput formControlName="imagemPromocionalUrl" placeholder="https://..." />
+              @if (bandaForm.controls.imagemPromocionalUrl.hasError('required') && bandaForm.controls.imagemPromocionalUrl.touched) {
+                <mat-error>URL da imagem é obrigatória.</mat-error>
+              }
+            </mat-form-field>
 
-        <mat-form-field>
-          <mat-label>Duração em segundos</mat-label>
-          <input matInput type="number" min="1" formControlName="duracaoSegundos" />
-        </mat-form-field>
+            <mat-form-field class="campo-largura-total">
+              <mat-label>Biografia</mat-label>
+              <textarea matInput rows="4" formControlName="biografia"></textarea>
+              @if (bandaForm.controls.biografia.hasError('required') && bandaForm.controls.biografia.touched) {
+                <mat-error>Biografia é obrigatória.</mat-error>
+              }
+            </mat-form-field>
 
-        <div class="campo-inteiro">
-          <mat-checkbox formControlName="explicito">
-            Conteúdo Explícito
-          </mat-checkbox>
-        </div>
+            <div class="acoes-form campo-largura-total">
+              @if (idBandaEdit) {
+                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]="carregando">
+                  Cancelar
+                </button>
+              }
+              <button mat-raised-button color="primary" type="submit" [disabled]="bandaForm.invalid || carregando">
+                {{ idBandaEdit ? 'Salvar Alterações' : 'Cadastrar Banda' }}
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
 
-        <div class="acoes campo-inteiro">
-          @if (idMusicaEdit) {
-            <button mat-button type="button" (click)="cancelarEdicao()">Cancelar</button>
-          }
-          <button
-            mat-raised-button
-            color="primary"
-            type="submit"
-            [disabled]="musicaForm.invalid || (carregando$ | async)">
-            @if (carregando$ | async) {
-              <mat-spinner diameter="20"></mat-spinner>
-            } @else {
-              <mat-icon>save</mat-icon>
-              {{ idMusicaEdit ? 'Salvar Alterações' : 'Cadastrar Música' }}
-            }
-          </button>
-        </div>
-      </form>
-    </mat-card>
-  </mat-tab>
-</mat-tab-group>
+    <mat-tab [label]="idAlbumEdit ? 'Editar Álbum' : 'Novo Álbum'">
+      <mat-card class="form-card">
+        <mat-card-content>
+          <form [formGroup]="albumForm" (ngSubmit)="salvarAlbum()" class="form-grid">
+            <mat-form-field>
+              <mat-label>Banda</mat-label>
+              <mat-select formControlName="bandaId">
+                @for (banda of bandas; track banda.id) {
+                  <mat-option [value]="banda.id">{{ banda.nome }}</mat-option>
+                }
+              </mat-select>
+              @if (albumForm.controls.bandaId.hasError('required') && albumForm.controls.bandaId.touched) {
+                <mat-error>Selecione uma banda.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Título do Álbum</mat-label>
+              <input matInput formControlName="titulo" />
+              @if (albumForm.controls.titulo.hasError('required') && albumForm.controls.titulo.touched) {
+                <mat-error>Título é obrigatório.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Ano de Lançamento</mat-label>
+              <input matInput type="number" formControlName="anoLancamento" />
+              @if (albumForm.controls.anoLancamento.hasError('required') && albumForm.controls.anoLancamento.touched) {
+                <mat-error>Ano de lançamento é obrigatório.</mat-error>
+              }
+              @if (albumForm.controls.anoLancamento.hasError('min') && albumForm.controls.anoLancamento.touched) {
+                <mat-error>Ano deve ser a partir de 1900.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Tipo</mat-label>
+              <mat-select formControlName="tipo">
+                <mat-option value="COMPLETO">COMPLETO</mat-option>
+                <mat-option value="SINGLE">SINGLE</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="campo-largura-total">
+              <mat-label>URL da Capa</mat-label>
+              <input matInput formControlName="imagemCapaUrl" placeholder="https://..." />
+              @if (albumForm.controls.imagemCapaUrl.hasError('required') && albumForm.controls.imagemCapaUrl.touched) {
+                <mat-error>URL da capa é obrigatória.</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="acoes-form campo-largura-total">
+              @if (idAlbumEdit) {
+                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]="carregando">
+                  Cancelar
+                </button>
+              }
+              <button mat-raised-button color="primary" type="submit" [disabled]="albumForm.invalid || carregando">
+                {{ idAlbumEdit ? 'Salvar Alterações' : 'Cadastrar Álbum' }}
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <mat-tab [label]="idMusicaEdit ? 'Editar Música' : 'Nova Música'">
+      <mat-card class="form-card">
+        <mat-card-content>
+          <form [formGroup]="musicaForm" (ngSubmit)="salvarMusica()" class="form-grid">
+            <mat-form-field>
+              <mat-label>Banda</mat-label>
+              <mat-select formControlName="bandaId" (selectionChange)="aoSelecionarBandaNaMusica($event.value)">
+                @for (banda of bandas; track banda.id) {
+                  <mat-option [value]="banda.id">{{ banda.nome }}</mat-option>
+                }
+              </mat-select>
+              @if (musicaForm.controls.bandaId.hasError('required') && musicaForm.controls.bandaId.touched) {
+                <mat-error>Selecione uma banda.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Álbum</mat-label>
+              <mat-select formControlName="albumId">
+                @for (album of albunsDaBandaSelecionada; track album.id) {
+                  <mat-option [value]="album.id">{{ album.titulo }}</mat-option>
+                }
+              </mat-select>
+              @if (musicaForm.controls.albumId.hasError('required') && musicaForm.controls.albumId.touched) {
+                <mat-error>Selecione um álbum.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="campo-largura-total">
+              <mat-label>Título da Música</mat-label>
+              <input matInput formControlName="titulo" />
+              @if (musicaForm.controls.titulo.hasError('required') && musicaForm.controls.titulo.touched) {
+                <mat-error>Título é obrigatório.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Número da Faixa</mat-label>
+              <input matInput type="number" formControlName="numeroFaixa" />
+              @if (musicaForm.controls.numeroFaixa.hasError('required') && musicaForm.controls.numeroFaixa.touched) {
+                <mat-error>Número da faixa é obrigatório.</mat-error>
+              }
+              @if (musicaForm.controls.numeroFaixa.hasError('min') && musicaForm.controls.numeroFaixa.touched) {
+                <mat-error>Deve ser no mínimo 1.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Duração (segundos)</mat-label>
+              <input matInput type="number" formControlName="duracaoSegundos" />
+              @if (musicaForm.controls.duracaoSegundos.hasError('required') && musicaForm.controls.duracaoSegundos.touched) {
+                <mat-error>Duração é obrigatória.</mat-error>
+              }
+              @if (musicaForm.controls.duracaoSegundos.hasError('min') && musicaForm.controls.duracaoSegundos.touched) {
+                <mat-error>Deve ser no mínimo 1 segundo.</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="campo-largura-total">
+              <mat-checkbox formControlName="explicito">Conteúdo explícito</mat-checkbox>
+            </div>
+
+            <div class="acoes-form campo-largura-total">
+              @if (idMusicaEdit) {
+                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]="carregando">
+                  Cancelar
+                </button>
+              }
+              <button mat-raised-button color="primary" type="submit" [disabled]="musicaForm.invalid || carregando">
+                {{ idMusicaEdit ? 'Salvar Alterações' : 'Cadastrar Música' }}
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+  </mat-tab-group>
+</section>
