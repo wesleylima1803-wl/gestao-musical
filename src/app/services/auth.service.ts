@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Observable, delay, map, of } from 'rxjs';
-import { Usuario } from '../models/usuario.model';
+import { IUsuario } from '../models/usuario.model';
+import {ILogin} from "../models/login.model";
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly usuariosLista: Usuario[] = [
+  private readonly usuariosLista: IUsuario[] = [
     {
       id: '1',
       nomeCompleto: 'José',
@@ -21,14 +22,14 @@ export class AuthService {
     }
   ];
 
-  private usuarioAtual: Usuario | null = null;
+  private usuarioAtual: IUsuario | null = null;
 
-  login(email: string, senha: string): Observable<Usuario> {
+  login(login:ILogin): Observable<IUsuario> {
     return of(undefined).pipe(
       delay(500),
       map(() => {
         const usuario = this.usuariosLista.find(
-          u => u.email.toLowerCase() === email.trim().toLowerCase() && u.senha === senha
+          u => u.email.toLowerCase() === login.email.trim().toLowerCase() && u.senha === login.senha
         );
 
         if (!usuario) {
@@ -53,7 +54,7 @@ export class AuthService {
     return this.usuarioAtual?.perfil === 'ADMINISTRADOR';
   }
 
-  getUsuarioLogado(): Usuario | null {
+  getUsuarioLogado(): IUsuario | null {
     return this.usuarioAtual;
   }
 }

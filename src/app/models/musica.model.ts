@@ -1,13 +1,13 @@
-import { Album } from './album.model';
-import { Banda } from './banda.model';
+import { IAlbum } from './album.model';
+import { IBanda } from './banda.model';
 
-export interface Musica {
+export interface IMusica {
   id: string;
   albumId: string;
   titulo: string;
   duracaoSegundos: number;
   numeroFaixa: number;
   explicito: boolean;
-  album?: Album;
-  banda?: Banda;
+  album?: IAlbum;
+  banda?: IBanda;
 }

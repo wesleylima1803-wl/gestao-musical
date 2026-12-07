@@ -6,9 +6,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { Banda } from '../../../models/banda.model';
-import { Album } from '../../../models/album.model';
-import { Musica } from '../../../models/musica.model';
+import { IBanda } from '../../../models/banda.model';
+import { IAlbum } from '../../../models/album.model';
+import { IMusica } from '../../../models/musica.model';
 import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
 import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
@@ -34,13 +34,11 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   private readonly qtdRecentes = 3;
-
-  private bandas: Banda[] = [];
-  private albuns: Album[] = [];
-
-  bandasRecentes: Banda[] = [];
-  albunsRecentes: Album[] = [];
-  musicasRecentes: Musica[] = [];
+  private bandas: IBanda[] = [];
+  private albuns: IAlbum[] = [];
+  bandasRecentes: IBanda[] = [];
+  albunsRecentes: IAlbum[] = [];
+  musicasRecentes: IMusica[] = [];
   carregando = false;
 
   ngOnInit(): void {
@@ -55,6 +53,12 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
   private carregarPainelRecentes(): void {
     this.carregando = true;
 
+    this.carregarBandasRecentes();
+    this.carregarAlbunsRecentes();
+    this.carregarMusicasRecentes();
+  }
+
+  private carregarBandasRecentes(): void {
     this.bandaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -62,7 +66,8 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
         next: bandas => {
           this.bandas = bandas;
           this.bandasRecentes = bandas.slice(0, this.qtdRecentes);
-          this.carregarAlbunsEMusicas();
+          this.carregarAlbunsRecentes();
+          this.carregarMusicasRecentes()
         },
         error: () => {
           this.carregando = false;
@@ -71,47 +76,52 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarAlbunsEMusicas(): void {
+  private carregarAlbunsRecentes(): void {
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: albuns => {
           this.albuns = albuns;
-          this.albunsRecentes = albuns.slice(0, this.qtdRecentes);
-
-          this.musicaService
-            .getAll()
-            .pipe(
-              finalize(() => {
-                this.carregando = false;
-              }),
-              takeUntil(this.destroy$)
-            )
-            .subscribe({
-              next: musicas => {
-                this.musicasRecentes = [...musicas]
-                  .sort((a, b) => Number(b.id) - Number(a.id))
-                  .slice(0, this.qtdRecentes)
-                  .map(musica => {
-                    const album = this.albuns.find(a => a.id === musica.albumId);
-                    const banda = album
-                      ? this.bandas.find(b => b.id === album.bandaId)
-                      : undefined;
-                    return {
-                      ...musica,
-                      album,
-                      banda
-                    };
-                  });
-              },
-              error: () => this.notificacao.erro('Erro ao carregar as últimas músicas.')
-            });
+          this.albunsRecentes = albuns.slice(0, this.qtdRecentes).map(album => ({
+            ...album,
+            banda: this.bandas.find(b => b.id === album.bandaId)
+          }));
         },
         error: () => {
           this.carregando = false;
-          this.notificacao.erro('Erro ao carregar os últimos álbuns.');
+          this.notificacao.erro('Erro ao carregar os álbuns recentes.');
         }
+      });
+  }
+
+  private carregarMusicasRecentes(): void {
+    this.musicaService
+      .getAll()
+      .pipe(
+        finalize(() => {
+          this.carregando = false;
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe({
+        next: musicas => {
+          this.musicasRecentes = [...musicas]
+            .sort((a, b) => Number(b.id) - Number(a.id))
+            .slice(0, this.qtdRecentes)
+            .map(musica => {
+              const album = this.albuns.find(a => a.id === musica.albumId);
+              const banda = album
+                ? this.bandas.find(b => b.id === album.bandaId)
+                : undefined;
+              return {
+                ...musica,
+                album,
+                banda
+              };
+            });
+        },
+        error: () => this.notificacao.erro('Erro ao carregar as músicas recentes.')
       });
   }
 

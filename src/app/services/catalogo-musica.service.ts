@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable, delay, map, of } from 'rxjs';
-import { Musica } from '../models/musica.model';
+import { IMusica } from '../models/musica.model';
 
 @Injectable({ providedIn: 'root' })
 export class CatalogoMusicaService {
-  private musicas: Musica[] = [
+  private musicas: IMusica[] = [
     { id: '1',
       albumId: '1',
-      titulo: 'FGH',
+      titulo: 'IMusica 1',
       duracaoSegundos: 125,
       numeroFaixa: 1,
       explicito: false
@@ -15,7 +15,7 @@ export class CatalogoMusicaService {
 
     { id: '2',
       albumId: '1',
-      titulo: 'HIJ',
+      titulo: 'IMusica 2',
       duracaoSegundos: 218,
       numeroFaixa: 2,
       explicito: true
@@ -23,7 +23,7 @@ export class CatalogoMusicaService {
 
     { id: '3',
       albumId: '2',
-      titulo: 'KLM',
+      titulo: 'IMusica 3',
       duracaoSegundos: 651,
       numeroFaixa: 1,
       explicito: true
@@ -31,7 +31,7 @@ export class CatalogoMusicaService {
 
     { id: '4',
       albumId: '3',
-      titulo: '123456',
+      titulo: 'IMusica 4',
       duracaoSegundos: 413,
       numeroFaixa: 1,
       explicito: false
@@ -39,7 +39,7 @@ export class CatalogoMusicaService {
 
     { id: '5',
       albumId: '3',
-      titulo: '789',
+      titulo: 'IMusica 5',
       duracaoSegundos: 382,
       numeroFaixa: 2,
       explicito: true
@@ -48,19 +48,19 @@ export class CatalogoMusicaService {
 
   private proximoId = 6;
 
-  getAll(): Observable<Musica[]> {
+  getAll(): Observable<IMusica[]> {
     return of([...this.musicas]).pipe(delay(500));
   }
 
-  getPorId(id: string): Musica | undefined {
+  getPorId(id: string): IMusica | undefined {
     return this.musicas.find(m => m.id === id);
   }
 
-  getPorAlbum(albumId: string): Musica[] {
+  getPorAlbum(albumId: string): IMusica[] {
     return this.musicas.filter(m => m.albumId === albumId);
   }
 
-  adicionar(musica: Musica): Observable<void> {
+  adicionar(musica: IMusica): Observable<void> {
     return of(undefined).pipe(
       delay(500),
       map(() => {
@@ -70,7 +70,7 @@ export class CatalogoMusicaService {
     );
   }
 
-  editar(musicaEditada: Musica): Observable<void> {
+  editar(musicaEditada: IMusica): Observable<void> {
     return of(undefined).pipe(
       delay(500),
       map(() => {

@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 
 import { AuthService } from '../../../services/auth.service';
-import { Usuario } from '../../../models/usuario.model';
+import { IUsuario } from '../../../models/usuario.model';
 
 @Component({
   selector: 'app-sidebar',
@@ -28,7 +28,7 @@ export class SidebarComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  getUsuarioLogado(): Usuario | null {
+  getUsuarioLogado(): IUsuario | null {
     return this.authService.getUsuarioLogado();
   }
 

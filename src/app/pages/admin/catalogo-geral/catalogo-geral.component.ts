@@ -9,9 +9,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { Banda } from '../../../models/banda.model';
-import { Album } from '../../../models/album.model';
-import { Musica } from '../../../models/musica.model';
+import { IBanda } from '../../../models/banda.model';
+import { IAlbum } from '../../../models/album.model';
+import { IMusica } from '../../../models/musica.model';
 
 import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
@@ -46,9 +46,9 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private destroy$ = new Subject<void>();
 
-  bandas: Banda[] = [];
-  albuns: Album[] = [];
-  musicas: Musica[] = [];
+  bandas: IBanda[] = [];
+  albuns: IAlbum[] = [];
+  musicas: IMusica[] = [];
   carregando = false;
 
   ngOnInit(): void {
@@ -139,14 +139,14 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     });
   }
 
-  excluirBanda(banda: Banda): void {
+  excluirBanda(banda: IBanda): void {
     if (!this.ehAdmin())
       return;
 
     const dialogRef = this.dialog.open(DeleteConfirmacaoComponent, {
       width: '600px',
       data: {
-        titulo: 'Excluir Banda',
+        titulo: 'Excluir IBanda',
         mensagem: `Deseja excluir a banda ${banda.nome} e todos os seus álbuns/músicas?`
       }
     });
@@ -166,12 +166,12 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
           .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
             this.carregarDados();
-            this.notificacao.sucesso('Banda excluída com sucesso!');
+            this.notificacao.sucesso('IBanda excluída com sucesso!');
           });
       });
   }
 
-  excluirAlbum(album: Album): void {
+  excluirAlbum(album: IAlbum): void {
     if (!this.ehAdmin())
       return;
 
@@ -201,7 +201,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       });
   }
 
-  excluirMusica(musica: Musica): void {
+  excluirMusica(musica: IMusica): void {
     if (!this.ehAdmin())
       return;
 

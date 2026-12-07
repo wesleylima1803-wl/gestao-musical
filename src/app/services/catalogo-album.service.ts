@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Observable, delay, map, of } from 'rxjs';
-import { Album } from '../models/album.model';
+import { IAlbum } from '../models/album.model';
 
 @Injectable({ providedIn: 'root' })
 export class CatalogoAlbumService {
-  private albuns: Album[] = [
+  private albuns: IAlbum[] = [
     {
       id: '1',
       bandaId: '1',
-      titulo: 'XYZ',
+      titulo: 'IAlbum 1',
       anoLancamento: 2026,
       tipo: 'COMPLETO',
       imagemCapaUrl: ''
@@ -16,7 +16,7 @@ export class CatalogoAlbumService {
     {
       id: '2',
       bandaId: '1',
-      titulo: 'Single XYZ',
+      titulo: 'IAlbum 2',
       anoLancamento: 2002,
       tipo: 'SINGLE',
       imagemCapaUrl: ''
@@ -24,7 +24,7 @@ export class CatalogoAlbumService {
     {
       id: '3',
       bandaId: '2',
-      titulo: 'PQR',
+      titulo: 'IAlbum 3',
       anoLancamento: 1998,
       tipo: 'COMPLETO',
       imagemCapaUrl: ''
@@ -33,19 +33,19 @@ export class CatalogoAlbumService {
 
   private proximoId = 4;
 
-  getAll(): Observable<Album[]> {
+  getAll(): Observable<IAlbum[]> {
     return of([...this.albuns]).pipe(delay(500));
   }
 
-  getPorId(id: string): Album | undefined {
+  getPorId(id: string): IAlbum | undefined {
     return this.albuns.find(a => a.id === id);
   }
 
-  getPorBanda(bandaId: string): Album[] {
+  getPorBanda(bandaId: string): IAlbum[] {
     return this.albuns.filter(a => a.bandaId === bandaId);
   }
 
-  adicionar(album: Album): Observable<void> {
+  adicionar(album: IAlbum): Observable<void> {
     return of(undefined).pipe(
       delay(500),
       map(() => {
@@ -55,7 +55,7 @@ export class CatalogoAlbumService {
     );
   }
 
-  editar(albumEditado: Album): Observable<void> {
+  editar(albumEditado: IAlbum): Observable<void> {
     return of(undefined).pipe(
       delay(500),
       map(() => {

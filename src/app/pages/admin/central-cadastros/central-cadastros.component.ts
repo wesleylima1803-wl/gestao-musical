@@ -13,9 +13,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { Banda } from '../../../models/banda.model';
-import { Album } from '../../../models/album.model';
-import { Musica } from '../../../models/musica.model';
+import { IBanda } from '../../../models/banda.model';
+import { IAlbum } from '../../../models/album.model';
+import { IMusica } from '../../../models/musica.model';
 import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
 import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
@@ -49,10 +49,10 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private destroy$ = new Subject<void>();
 
-  bandas: Banda[] = [];
-  albuns: Album[] = [];
-  musicas: Musica[] = [];
-  albunsDaBandaSelecionada: Album[] = [];
+  bandas: IBanda[] = [];
+  albuns: IAlbum[] = [];
+  musicas: IMusica[] = [];
+  albunsDaBandaSelecionada: IAlbum[] = [];
 
   carregando = false;
   abaAtual = 0;
@@ -239,7 +239,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
 
     this.carregando = true;
     const dados = this.bandaForm.getRawValue();
-    const banda: Banda = {
+    const banda: IBanda = {
       id: this.idBandaEdit ?? '',
       ...dados
     };
@@ -256,10 +256,10 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           if (this.idBandaEdit) {
-            this.notificacao.sucesso('Banda atualizada com sucesso!');
+            this.notificacao.sucesso('IBanda atualizada com sucesso!');
             this.router.navigate(['/admin/catalogo-geral']);
           } else {
-            this.notificacao.sucesso('Banda cadastrada com sucesso!');
+            this.notificacao.sucesso('IBanda cadastrada com sucesso!');
             this.bandaForm.reset({ anoFormacao: new Date().getFullYear() });
             this.carregarCadastros();
           }
@@ -275,7 +275,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
 
     this.carregando = true;
     const dados = this.albumForm.getRawValue();
-    const album: Album = {
+    const album: IAlbum = {
       id: this.idAlbumEdit ?? '',
       ...dados
     };
@@ -313,7 +313,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
 
     this.carregando = true;
     const dados = this.musicaForm.getRawValue();
-    const musica: Musica = {
+    const musica: IMusica = {
       id: this.idMusicaEdit ?? '',
       albumId: dados.albumId,
       titulo: dados.titulo,

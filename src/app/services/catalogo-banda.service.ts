@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable, delay, map, of } from 'rxjs';
-import { Banda } from '../models/banda.model';
+import { IBanda } from '../models/banda.model';
 
 @Injectable({ providedIn: 'root' })
 export class CatalogoBandaService {
-  private bandas: Banda[] = [
+  private bandas: IBanda[] = [
     {
       id: '1',
-      nome: 'ABC',
+      nome: 'IBanda 1',
       generoMusical: 'Rock',
       anoFormacao: 2000,
       paisOrigem: 'Brasil',
@@ -16,26 +16,26 @@ export class CatalogoBandaService {
     },
     {
       id: '2',
-      nome: 'NOP',
+      nome: 'IBanda 2',
       generoMusical: 'Pop',
       anoFormacao: 1996,
       paisOrigem: 'Reino Unido',
-      biografia: 'Banda britânica famosa por suas composições filosóficas.',
+      biografia: 'IBanda britânica famosa por suas composições filosóficas.',
       imagemPromocionalUrl: ''
     }
   ];
 
   private proximoId = 3;
 
-  getAll(): Observable<Banda[]> {
+  getAll(): Observable<IBanda[]> {
     return of([...this.bandas]).pipe(delay(500));
   }
 
-  getPorId(id: string): Banda | undefined {
+  getPorId(id: string): IBanda | undefined {
     return this.bandas.find(b => b.id === id);
   }
 
-  adicionar(banda: Banda): Observable<void> {
+  adicionar(banda: IBanda): Observable<void> {
     return of(undefined).pipe(
       delay(500),
       map(() => {
@@ -45,7 +45,7 @@ export class CatalogoBandaService {
     );
   }
 
-  editar(bandaEditada: Banda): Observable<void> {
+  editar(bandaEditada: IBanda): Observable<void> {
     return of(undefined).pipe(
       delay(500),
       map(() => {

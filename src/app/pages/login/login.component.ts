@@ -11,6 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { AuthService } from '../../services/auth.service';
 import { NotificacaoService } from '../../services/notificacao.service';
+import {ILogin} from "../../models/login.model";
 
 @Component({
   selector: 'app-login',
@@ -26,6 +27,7 @@ import { NotificacaoService } from '../../services/notificacao.service';
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
+
 export class LoginComponent implements OnDestroy {
   private formBuilder = inject(FormBuilder).nonNullable;
   private authService = inject(AuthService);
@@ -56,11 +58,13 @@ export class LoginComponent implements OnDestroy {
 
     this.carregando = true;
 
-    const email = this.form.controls.email.value;
-    const senha = this.form.controls.senha.value;
+    const login: ILogin = {
+      email: this.form.controls.email.value,
+      senha: this.form.controls.senha.value
+    }
 
     this.authService
-      .login(email, senha)
+      .login(login)
       .pipe(
         finalize(() => {
           this.carregando = false;

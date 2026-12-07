@@ -1,6 +1,6 @@
 export type Perfil = 'ADMINISTRADOR' | 'COMUM';
 
-export interface Usuario {
+export interface IUsuario {
   id: string;
   nomeCompleto: string;
   email: string;

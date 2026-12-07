@@ -1,6 +1,6 @@
-import {Album} from "./album.model";
+import {IAlbum} from "./album.model";
 
-export interface Banda {
+export interface IBanda {
   id: string;
   nome: string;
   generoMusical: string;
@@ -8,5 +8,4 @@ export interface Banda {
   paisOrigem: string;
   biografia: string;
   imagemPromocionalUrl: string;
-  album?: Album[];
 }
