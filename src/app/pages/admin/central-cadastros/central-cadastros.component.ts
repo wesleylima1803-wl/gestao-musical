@@ -88,7 +88,11 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    this.carregarCadastros();
+    this.carregando = true;
+
+    this.carregarCadastrosBanda();
+    this.carregarCadastrosAlbuns();
+    this.carregarCadastrosMusicas();
   }
 
   ngOnDestroy(): void {
@@ -96,16 +100,15 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  private carregarCadastros(): void {
-    this.carregando = true;
-
+  private carregarCadastrosBanda(): void {
     this.bandaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: bandas => {
           this.bandas = bandas;
-          this.carregarAlbunsEMusicas();
+          this.carregarCadastrosAlbuns();
+          this.carregarCadastrosMusicas();
         },
         error: () => {
           this.carregando = false;
@@ -114,28 +117,14 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarAlbunsEMusicas(): void {
+  private carregarCadastrosAlbuns(): void {
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: albuns => {
           this.albuns = albuns;
-          this.musicaService
-            .getAll()
-            .pipe(
-              finalize(() => {
-                this.carregando = false;
-              }),
-              takeUntil(this.destroy$)
-            )
-            .subscribe({
-              next: musicas => {
-                this.musicas = musicas;
-                this.confirmarEdicao();
-              },
-              error: () => this.notificacao.erro('Erro ao carregar músicas.')
-            });
+          this.carregarCadastrosMusicas();
         },
         error: () => {
           this.carregando = false;
@@ -144,7 +133,26 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  private confirmarEdicao(): void {
+  private carregarCadastrosMusicas(): void {
+    this.musicaService
+      .getAll()
+      .pipe(
+        finalize(() => {
+          this.carregando = false;
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe({
+        next: musicas => {
+          this.musicas = musicas;
+          this.carregarEdicao();
+        },
+        error: () => this.notificacao.erro('Erro ao carregar músicas.')
+      });
+  }
+
+
+  private carregarEdicao(): void {
     const tipo = this.route.snapshot.queryParamMap.get('tipo');
     const id = this.route.snapshot.queryParamMap.get('id');
 
@@ -161,6 +169,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     this.albunsDaBandaSelecionada = this.albuns.filter(a => a.bandaId === bandaId);
 
     this.musicaForm.controls.albumId.setValue('');
+
     if (this.albunsDaBandaSelecionada.length > 0) {
       this.musicaForm.controls.albumId.enable();
     } else {
@@ -261,7 +270,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
           } else {
             this.notificacao.sucesso('IBanda cadastrada com sucesso!');
             this.bandaForm.reset({ anoFormacao: new Date().getFullYear() });
-            this.carregarCadastros();
+            this.carregarCadastrosBanda();
           }
         },
         error: () => this.notificacao.erro('Erro ao salvar banda.')
@@ -299,7 +308,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
           } else {
             this.notificacao.sucesso('Álbum cadastrado com sucesso!');
             this.albumForm.reset({ anoLancamento: new Date().getFullYear(), tipo: 'COMPLETO' });
-            this.carregarCadastros();
+            this.carregarCadastrosAlbuns();
           }
         },
         error: () => this.notificacao.erro('Erro ao salvar álbum.')
@@ -343,7 +352,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
             this.musicaForm.reset({ numeroFaixa: 1, duracaoSegundos: 180, explicito: false });
             this.albunsDaBandaSelecionada = [];
             this.musicaForm.controls.albumId.disable();
-            this.carregarCadastros();
+            this.carregarCadastrosMusicas();
           }
         },
         error: () => this.notificacao.erro('Erro ao salvar música.')

@@ -52,7 +52,11 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
   carregando = false;
 
   ngOnInit(): void {
-    this.carregarDados();
+    this.carregando = true;
+
+    this.carregarBandas();
+    this.carregarAlbuns();
+    this.carregarMusicas()
   }
 
   ngOnDestroy(): void {
@@ -60,9 +64,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  carregarDados(): void {
-    this.carregando = true;
-
+  carregarBandas(): void{
     this.bandaService
       .getAll()
       .pipe(
@@ -72,14 +74,18 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       .subscribe(bandas => {
         this.bandas = bandas;
       });
+  }
 
+  carregarAlbuns(): void{
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
       .subscribe(albuns => {
         this.albuns = albuns;
       });
+  }
 
+  carregarMusicas(): void {
     this.musicaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -146,7 +152,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     const dialogRef = this.dialog.open(DeleteConfirmacaoComponent, {
       width: '600px',
       data: {
-        titulo: 'Excluir IBanda',
+        titulo: 'Excluir Banda',
         mensagem: `Deseja excluir a banda ${banda.nome} e todos os seus álbuns/músicas?`
       }
     });
@@ -165,8 +171,8 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
           .excluir(banda.id)
           .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
-            this.carregarDados();
-            this.notificacao.sucesso('IBanda excluída com sucesso!');
+            this.carregarBandas();
+            this.notificacao.sucesso('Banda excluída com sucesso!');
           });
       });
   }
@@ -195,7 +201,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
           .excluir(album.id)
           .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
-            this.carregarDados();
+            this.carregarAlbuns();
             this.notificacao.sucesso('Álbum excluído com sucesso!');
           });
       });
@@ -223,7 +229,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
           .excluir(musica.id)
           .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
-            this.carregarDados();
+            this.carregarMusicas();
             this.notificacao.sucesso('Música excluída com sucesso!');
           });
       });

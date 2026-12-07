@@ -20,12 +20,12 @@
   }
 
   <mat-tab-group [(selectedIndex)]="abaAtual">
-    <mat-tab [label]="idBandaEdit ? 'Editar IBanda' : 'Nova IBanda'">
+    <mat-tab [label]="idBandaEdit ? 'Editar Banda' : 'Nova Banda'">
       <mat-card class="form-card">
         <mat-card-content>
           <form [formGroup]="bandaForm" (ngSubmit)="salvarBanda()" class="form-grid">
             <mat-form-field>
-              <mat-label>Nome da IBanda</mat-label>
+              <mat-label>Nome da Banda</mat-label>
               <input matInput formControlName="nome" placeholder="Ex.: Legião Urbana" />
               @if (bandaForm.controls.nome.hasError('required') && bandaForm.controls.nome.touched) {
                 <mat-error>Nome é obrigatório.</mat-error>
@@ -82,7 +82,7 @@
                 </button>
               }
               <button mat-raised-button color="primary" type="submit" [disabled]="bandaForm.invalid || carregando">
-                {{ idBandaEdit ? 'Salvar Alterações' : 'Cadastrar IBanda' }}
+                {{ idBandaEdit ? 'Salvar Alterações' : 'Cadastrar Banda' }}
               </button>
             </div>
           </form>
