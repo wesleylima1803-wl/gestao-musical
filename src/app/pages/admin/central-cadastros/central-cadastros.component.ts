@@ -237,6 +237,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       duracaoSegundos: musica.duracaoSegundos,
       explicito: musica.explicito
     });
+
     this.musicaForm.controls.bandaId.disable();
     this.musicaForm.controls.albumId.disable();
   }
@@ -265,10 +266,10 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           if (this.idBandaEdit) {
-            this.notificacao.sucesso('IBanda atualizada com sucesso!');
+            this.notificacao.sucesso('Banda atualizada com sucesso!');
             this.router.navigate(['/admin/catalogo-geral']);
           } else {
-            this.notificacao.sucesso('IBanda cadastrada com sucesso!');
+            this.notificacao.sucesso('Banda cadastrada com sucesso!');
             this.bandaForm.reset({ anoFormacao: new Date().getFullYear() });
             this.carregarCadastrosBanda();
           }
