@@ -1,22 +1,25 @@
-import { Component, DestroyRef, OnInit, inject } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
+import { Subject, finalize, takeUntil } from 'rxjs';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { CatalogoService } from '../../../services/catalogo.service';
+import { IBanda } from '../../../models/banda.model';
+import { IAlbum } from '../../../models/album.model';
+import { IAlbumView } from '../../../models/album-view.model';
+import { IMusica } from '../../../models/musica.model';
+import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
+import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
+import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
 import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
 
 @Component({
   selector: 'app-catalogo-albuns',
   standalone: true,
   imports: [
-    AsyncPipe,
     DuracaoPipe,
     MatCardModule,
     MatButtonModule,
@@ -26,42 +29,89 @@ import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
   templateUrl: './catalogo-albuns.component.html',
   styleUrl: './catalogo-albuns.component.scss'
 })
-export class CatalogoAlbunsComponent implements OnInit {
-  private catalogoService = inject(CatalogoService);
+export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
+  private bandaService = inject(CatalogoBandaService);
+  private albumService = inject(CatalogoAlbumService);
+  private musicaService = inject(CatalogoMusicaService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  private destroyRef = inject(DestroyRef);
+  private destroy$ = new Subject<void>();
 
-  carregando$ = this.catalogoService.carregando$;
-  albuns$ = this.catalogoService.albuns$;
+  private bandas: IBanda[] = [];
+  private listaAlbuns: IAlbum[] = [];
+  private musicas: IMusica[] = [];
 
-  albumSelecionado$ = this.catalogoService.albuns$.pipe(
-    map(albuns => {
-      const albumId = this.route.snapshot.paramMap.get('albumId');
-      if (!albumId) {
-        return null;
-      }
+  albuns: IAlbumView[] = [];
+  albumSelecionado: IAlbumView | null = null;
+  carregando = false;
 
-      const album = albuns.find(a => a.id === albumId);
-      if (!album) {
-        return null;
-      }
+  ngOnInit(): void {
+    this.carregando = true;
+
+    this.carregarBandas();
+    this.carregarAlbuns();
+    this.carregarMusicas();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  carregarBandas(): void {
+    this.bandaService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(bandas => {
+        this.bandas = bandas;
+        this.viewAlbum();
+      });
+  }
+
+  carregarAlbuns(): void {
+    this.albumService
+      .getAll()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(albuns => {
+        this.listaAlbuns = albuns;
+        this.viewAlbum();
+      });
+  }
+
+  carregarMusicas(): void {
+    this.musicaService
+      .getAll()
+      .pipe(
+        finalize(() => (this.carregando = false)),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(musicas => {
+        this.musicas = musicas;
+        this.viewAlbum();
+      });
+  }
+
+  private viewAlbum(): void {
+    this.albuns = this.listaAlbuns.map(album => {
+      const banda = this.bandas.find(b => b.id === album.bandaId);
+      const musicasDoAlbum = this.musicas
+        .filter(m => m.albumId === album.id)
+        .sort((a, b) => a.numeroFaixa - b.numeroFaixa);
 
       return {
         ...album,
-        musicas: [...album.musicas].sort((a, b) => a.numeroFaixa - b.numeroFaixa)
+        bandaNome: banda?.nome ?? 'Banda não encontrada',
+        musicas: musicasDoAlbum
       };
-    })
-  );
+    });
 
-  ngOnInit(): void {
-    this.catalogoService
-      .getAllBandas()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe();
+    const albumId = this.route.snapshot.paramMap.get('albumId');
+    this.albumSelecionado = albumId
+      ? this.albuns.find(a => a.id === albumId) ?? null
+      : null;
   }
 
-  getAlbum(albumId: string): void {
+  carregarAlbum(albumId: string): void {
     this.router.navigate(['/consumidor/albuns', albumId]);
   }
 

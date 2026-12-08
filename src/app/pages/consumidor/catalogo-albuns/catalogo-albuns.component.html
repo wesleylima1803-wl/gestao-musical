@@ -1,16 +1,16 @@
-@if (carregando$ | async) {
+@if (carregando) {
   <div class="loading-container">
     <mat-spinner diameter="48"></mat-spinner>
   </div>
 } @else {
-  @if (albumSelecionado$ | async; as album) {
+  @if (albumSelecionado; as album) {
     <div class="topo-acoes">
       <button mat-button (click)="getAlbums()">
         <- Voltar para Álbuns
       </button>
 
       <button mat-button color="primary" (click)="getBanda(album.bandaId)">
-        IBanda: {{ album.bandaNome }}
+        Banda: {{ album.bandaNome }}
       </button>
     </div>
 
@@ -65,29 +65,27 @@
       <p>Clique para consultar a capa e informações do álbum..</p>
     </div>
 
-    @if (albuns$ | async; as albuns) {
-      <div class="grid-cards">
-        @for (album of albuns; track album.id) {
-          <mat-card
-            class="item-card click"
-            (click)="getAlbum(album.id)"
-            (keydown.enter)="getAlbum(album.id)">
-            <img mat-card-image [src]="album.imagemCapaUrl" [alt]="album.titulo" class="card-img" />
+    <div class="grid-cards">
+      @for (album of albuns; track album.id) {
+        <mat-card
+          class="item-card click"
+          (click)="carregarAlbum(album.id)"
+          (keydown.enter)="carregarAlbum(album.id)">
+          <img mat-card-image [src]="album.imagemCapaUrl" [alt]="album.titulo" class="card-img" />
 
-            <mat-card-header>
-              <mat-card-title>{{ album.titulo }}</mat-card-title>
-              <mat-card-subtitle>{{ album.bandaNome }} - {{ album.anoLancamento }}</mat-card-subtitle>
-            </mat-card-header>
+          <mat-card-header>
+            <mat-card-title>{{ album.titulo }}</mat-card-title>
+            <mat-card-subtitle>{{ album.bandaNome }} - {{ album.anoLancamento }}</mat-card-subtitle>
+          </mat-card-header>
 
-            <mat-card-content>
-              <p><strong>Tipo:</strong> {{ album.tipo === 'SINGLE' ? 'Single' : 'Álbum Completo' }}</p>
-              <p><strong>Faixas:</strong> {{ album.musicas.length }}</p>
-            </mat-card-content>
-          </mat-card>
-        } @empty {
-          <p class="itens-vazios">Não há álbum disponível no momento.</p>
-        }
-      </div>
-    }
+          <mat-card-content>
+            <p><strong>Tipo:</strong> {{ album.tipo === 'SINGLE' ? 'Single' : 'Álbum Completo' }}</p>
+            <p><strong>Faixas:</strong> {{ album.musicas.length }}</p>
+          </mat-card-content>
+        </mat-card>
+      } @empty {
+        <p class="itens-vazios">Não há álbum disponível no momento.</p>
+      }
+    </div>
   }
 }

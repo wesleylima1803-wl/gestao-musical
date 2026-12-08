@@ -2,8 +2,9 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/login/login.component';
 import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
 import { CatalogoGeralComponent } from './pages/admin/catalogo-geral/catalogo-geral.component';
-import {CentralCadastrosComponent} from "./pages/admin/central-cadastros/central-cadastros.component";
-import {PainelRecentesComponent} from "./pages/admin/painel-recentes/painel-recentes.component";
+import { CentralCadastrosComponent } from './pages/admin/central-cadastros/central-cadastros.component';
+import { PainelRecentesComponent } from './pages/admin/painel-recentes/painel-recentes.component';
+import { CatalogoAlbunsComponent } from './pages/consumidor/catalogo-albuns/catalogo-albuns.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -25,10 +26,22 @@ export const routes: Routes = [
         component: CatalogoGeralComponent
       },
       {
-        path: 'consumidor/catalogo-bandas',
-        component: CatalogoGeralComponent
+        path: 'consumidor/albuns',
+        component: CatalogoAlbunsComponent
+      },
+      {
+        path: 'consumidor/albuns/:albumId',
+        component: CatalogoAlbunsComponent
+      },
+      {
+        path: 'consumidor/catalogo-albuns',
+        redirectTo: 'consumidor/albuns',
+        pathMatch: 'full'
       }
     ]
   },
-  { path: '**', redirectTo: 'login' }
+  {
+    path: '**',
+    redirectTo: 'login'
+  }
 ];
