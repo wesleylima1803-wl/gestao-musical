@@ -47,23 +47,6 @@ export class CatalogoMusicaService {
     }
   ];
 
-    { id: '4',
-      albumId: '3',
-      titulo: 'IMusica 4',
-      duracaoSegundos: 413,
-      numeroFaixa: 1,
-      explicito: false
-    },
-
-    { id: '5',
-      albumId: '3',
-      titulo: 'IMusica 5',
-      duracaoSegundos: 382,
-      numeroFaixa: 2,
-      explicito: true
-    }
-  ];
-
   private proximoId = 6;
 
   getAll(): Observable<IMusica[]> {

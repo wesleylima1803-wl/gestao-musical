@@ -11,7 +11,7 @@ export class CatalogoAlbumService {
       titulo: 'From Zero',
       anoLancamento: 2024,
       tipo: 'COMPLETO',
-      imagemCapaUrl: ''
+      imagemCapaUrl: 'https://upload.wikimedia.org/wikipedia/pt/9/97/Linkin_Park_-_From_Zero.jpg'
     },
     {
       id: '2',
@@ -19,7 +19,7 @@ export class CatalogoAlbumService {
       titulo: 'The Emptiness Machine',
       anoLancamento: 2024,
       tipo: 'SINGLE',
-      imagemCapaUrl: ''
+      imagemCapaUrl: 'https://upload.wikimedia.org/wikipedia/pt/9/97/Linkin_Park_-_From_Zero.jpg'
     },
     {
       id: '3',
@@ -27,7 +27,7 @@ export class CatalogoAlbumService {
       titulo: 'Parachutes',
       anoLancamento: 2000,
       tipo: 'COMPLETO',
-      imagemCapaUrl: ''
+      imagemCapaUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReufSRtYBsC27_KeyNuSMgyLKXoamrIUqPuov680-hoA&s=10'
     }
   ];
 

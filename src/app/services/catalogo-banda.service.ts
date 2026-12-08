@@ -12,7 +12,7 @@ export class CatalogoBandaService {
       anoFormacao: 1996,
       paisOrigem: 'Estados Unidos',
       biografia: 'Banda norte-americana conhecida por mesclar rock alternativo, eletrônico, rap e metal.',
-      imagemPromocionalUrl: ''
+      imagemPromocionalUrl: 'https://cdn.prod.website-files.com/66e1e7e2979a571dc056efb6/689a4e136d1caf664d789b9d_cut-the-bridge-live.jpg'
     },
     {
       id: '2',
@@ -21,7 +21,7 @@ export class CatalogoBandaService {
       anoFormacao: 1996,
       paisOrigem: 'Reino Unido',
       biografia: 'Banda britânica formada em Londres, famosa por melodias ao piano e refrães de estádio.',
-      imagemPromocionalUrl: ''
+      imagemPromocionalUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Coldplay_Glasto24_290624_%2826%29_%2853836754632%29_%28cropped%29.jpg/1280px-Coldplay_Glasto24_290624_%2826%29_%2853836754632%29_%28cropped%29.jpg'
     }
   ];
 
