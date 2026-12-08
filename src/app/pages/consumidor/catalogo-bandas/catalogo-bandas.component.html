@@ -1,124 +1,95 @@
-@if (carregando$ | async) {
+@if (carregando) {
   <div class="loading-container">
     <mat-spinner diameter="48"></mat-spinner>
   </div>
 } @else {
-  @if (detalheBanda$ | async; as detalhe) {
+  @if (bandaSelecionada; as banda) {
     <div class="topo-acoes">
-      <button mat-button (click)="voltarParaBandas()">
-        <mat-icon>arrow_back</mat-icon>
-        Voltar para Bandas
+      <button mat-button (click)="getBandas()">
+        <mat-icon>keyboard_return</mat-icon>Voltar
       </button>
     </div>
 
     <mat-card class="banda-detalhe-card">
       <img
         mat-card-image
-        [src]="detalhe.banda.imagemPromocionalUrl"
-        [alt]="detalhe.banda.nome"
-        class="banner-img" />
+        [src]="banda.imagemPromocionalUrl"
+        [alt]="banda.bandaNome"
+        class="capa-detalhe-img" />
 
       <mat-card-header>
-        <mat-card-title>{{ detalhe.banda.nome }}</mat-card-title>
+        <mat-card-title>{{ banda.bandaNome }}</mat-card-title>
         <mat-card-subtitle>
-          {{ detalhe.banda.generoMusical }} • Formada em {{ detalhe.banda.anoFormacao }} • {{ detalhe.banda.paisOrigem }}
+          Gênero: {{ banda.generoMusical }} - País de Origem: {{ banda.paisOrigem }} - Ano de Fundação: {{ banda.anoFormacao }}
         </mat-card-subtitle>
       </mat-card-header>
 
       <mat-card-content>
-        <p class="biografia">{{ detalhe.banda.biografia }}</p>
+        @if (banda.biografia) {
+          <p>{{ banda.biografia }}</p>
+        }
+        <p><strong>Total de álbuns:</strong> {{ banda.albuns.length }}</p>
+        <p><strong>Total de músicas:</strong> {{ banda.musicas.length }}</p>
       </mat-card-content>
     </mat-card>
 
-    <section class="secao-discografia">
+    <section class="secao-albuns">
       <h2>
         <mat-icon>album</mat-icon>
-        Álbuns Completos ({{ detalhe.albunsCompletos.length }})
+        Álbuns
       </h2>
 
       <div class="grid-cards">
-        @for (album of detalhe.albunsCompletos; track album.id) {
+        @for (album of banda.albuns; track album.id) {
           <mat-card
-            class="item-card clicavel"
-            tabindex="0"
-            (click)="abrirAlbum(album.id)"
-            (keydown.enter)="abrirAlbum(album.id)">
+            class="item-card click"
+            (click)="getAlbum(album.id)">
             <img mat-card-image [src]="album.imagemCapaUrl" [alt]="album.titulo" class="card-img" />
 
             <mat-card-header>
               <mat-card-title>{{ album.titulo }}</mat-card-title>
-              <mat-card-subtitle>Lançamento: {{ album.anoLancamento }}</mat-card-subtitle>
+              <mat-card-subtitle>Ano de Lançamento: {{ album.anoLancamento }}</mat-card-subtitle>
             </mat-card-header>
 
             <mat-card-content>
-              <p><strong>Faixas:</strong> {{ album.musicas.length }}</p>
+              <p><strong>Tipo:</strong> {{ album.tipo === 'SINGLE' ? 'Single' : 'Álbum Completo' }}</p>
             </mat-card-content>
           </mat-card>
         } @empty {
-          <p class="itens-vazios">Nenhum álbum completo cadastrado para esta banda.</p>
-        }
-      </div>
-    </section>
-
-    <section class="secao-discografia">
-      <h2>
-        <mat-icon>queue_music</mat-icon>
-        Singles ({{ detalhe.singles.length }})
-      </h2>
-
-      <div class="grid-cards">
-        @for (single of detalhe.singles; track single.id) {
-          <mat-card
-            class="item-card clicavel"
-            tabindex="0"
-            (click)="abrirAlbum(single.id)"
-            (keydown.enter)="abrirAlbum(single.id)">
-            <img mat-card-image [src]="single.imagemCapaUrl" [alt]="single.titulo" class="card-img" />
-
-            <mat-card-header>
-              <mat-card-title>{{ single.titulo }}</mat-card-title>
-              <mat-card-subtitle>Lançamento: {{ single.anoLancamento }}</mat-card-subtitle>
-            </mat-card-header>
-
-            <mat-card-content>
-              <p><strong>Faixas:</strong> {{ single.musicas.length }}</p>
-            </mat-card-content>
-          </mat-card>
-        } @empty {
-          <p class="itens-vazios">Nenhum single cadastrado para esta banda.</p>
+          <p class="itens-vazios">Não há álbuns cadastrados para esta banda no momento.</p>
         }
       </div>
     </section>
   } @else {
     <div class="pagina-header">
-      <h1>Explorar Bandas</h1>
-      <p>Selecione uma banda para ver sua biografia, álbuns completos e singles.</p>
+      <h1>BANDAS</h1>
+      <p>Clique para consultar os detalhes e álbuns da banda..</p>
     </div>
 
-    @if (bandas$ | async; as bandas) {
-      <div class="grid-cards">
-        @for (banda of bandas; track banda.id) {
-          <mat-card
-            class="item-card clicavel"
-            tabindex="0"
-            (click)="abrirBanda(banda.id)"
-            (keydown.enter)="abrirBanda(banda.id)">
-            <img mat-card-image [src]="banda.imagemPromocionalUrl" [alt]="banda.nome" class="card-img" />
+    <div class="grid-cards">
+      @for (banda of bandas; track banda.id) {
+        <mat-card
+          class="item-card click"
+          (click)="carregarBanda(banda.id)">
+          <img
+            mat-card-image
+            [src]="banda.imagemPromocionalUrl"
+            [alt]="banda.bandaNome"
+            class="card-img" />
 
-            <mat-card-header>
-              <mat-card-title>{{ banda.nome }}</mat-card-title>
-              <mat-card-subtitle>{{ banda.generoMusical }} • {{ banda.anoFormacao }}</mat-card-subtitle>
-            </mat-card-header>
+          <mat-card-header>
+            <mat-card-title>{{ banda.bandaNome }}</mat-card-title>
+            <mat-card-subtitle>Gênero: {{ banda.generoMusical }} - Ano de Formação: {{ banda.anoFormacao }}</mat-card-subtitle>
+          </mat-card-header>
 
-            <mat-card-content>
-              <p><strong>País:</strong> {{ banda.paisOrigem }}</p>
-              <p><strong>Lançamentos:</strong> {{ banda.albuns.length }}</p>
-            </mat-card-content>
-          </mat-card>
-        } @empty {
-          <p class="itens-vazios">Nenhuma banda disponível no catálogo.</p>
-        }
-      </div>
-    }
+          <mat-card-content>
+            <p><strong>País de Origem:</strong> {{ banda.paisOrigem }}</p>
+            <p><strong>Álbuns:</strong> {{ banda.albuns.length }}</p>
+          </mat-card-content>
+        </mat-card>
+      } @empty {
+        <p class="itens-vazios">Não há banda disponível no momento.</p>
+      }
+    </div>
   }
 }

@@ -6,7 +6,7 @@
   @if (albumSelecionado; as album) {
     <div class="topo-acoes">
       <button mat-button (click)="getAlbums()">
-        <- Voltar para Álbuns
+        <mat-icon>keyboard_return</mat-icon>Voltar
       </button>
 
       <button mat-button color="primary" (click)="getBanda(album.bandaId)">
@@ -61,8 +61,8 @@
     </section>
   } @else {
     <div class="pagina-header">
-      <h1>ÁLBUNS E SINGLES</h1>
-      <p>Clique para consultar a capa e informações do álbum..</p>
+      <h1>ÁLBUNS</h1>
+      <p>Clique no álbum para consultar a capa e informações do álbum..</p>
     </div>
 
     <div class="grid-cards">

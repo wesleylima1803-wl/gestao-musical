@@ -7,8 +7,15 @@ import { PainelRecentesComponent } from './pages/admin/painel-recentes/painel-re
 import { CatalogoAlbunsComponent } from './pages/consumidor/catalogo-albuns/catalogo-albuns.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent },
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full'
+  },
+  {
+    path: 'login',
+    component: LoginComponent
+  },
   {
     path: '',
     component: SidebarComponent,

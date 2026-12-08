@@ -8,7 +8,8 @@
 
       @if (getUsuarioLogado(); as usuario) {
         <div class="usuarioInfo">
-          <strong>{{ usuario.nomeCompleto }} <span class="perfil-badge">{{ usuario.perfil }}</span></strong>
+          <strong>{{ usuario.nomeCompleto }}
+            <span class="perfil-badge">{{ usuario.perfil }}</span></strong>
         </div>
       }
     </div>
@@ -25,7 +26,7 @@
           <span matListItemTitle>Central de Cadastros</span>
         </a>
 
-        <a mat-list-item routerLink="/consumidor/catalogo-geral" routerLinkActive="link-ativo">
+        <a mat-list-item routerLink="/admin/catalogo-geral" routerLinkActive="link-ativo">
           <mat-icon matListItemIcon>menu_book</mat-icon>
           <span matListItemTitle>Catálogo Geral</span>
         </a>
