@@ -5,6 +5,7 @@ import { CatalogoGeralComponent } from './pages/admin/catalogo-geral/catalogo-ge
 import { CentralCadastrosComponent } from './pages/admin/central-cadastros/central-cadastros.component';
 import { PainelRecentesComponent } from './pages/admin/painel-recentes/painel-recentes.component';
 import { CatalogoAlbunsComponent } from './pages/consumidor/catalogo-albuns/catalogo-albuns.component';
+import { CatalogoBandasComponent } from './pages/consumidor/catalogo-bandas/catalogo-bandas.component';
 
 export const routes: Routes = [
   {
@@ -33,6 +34,14 @@ export const routes: Routes = [
         component: CatalogoGeralComponent
       },
       {
+        path: 'consumidor/bandas',
+        component: CatalogoBandasComponent
+      },
+      {
+        path: 'consumidor/bandas/:bandaId',
+        component: CatalogoBandasComponent
+      },
+      {
         path: 'consumidor/albuns',
         component: CatalogoAlbunsComponent
       },
@@ -43,6 +52,11 @@ export const routes: Routes = [
       {
         path: 'consumidor/catalogo-albuns',
         redirectTo: 'consumidor/albuns',
+        pathMatch: 'full'
+      },
+      {
+        path: 'consumidor/catalogo-bandas',
+        redirectTo: 'consumidor/bandas',
         pathMatch: 'full'
       }
     ]

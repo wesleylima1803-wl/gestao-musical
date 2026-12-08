@@ -5,29 +5,47 @@ import { IMusica } from '../models/musica.model';
 @Injectable({ providedIn: 'root' })
 export class CatalogoMusicaService {
   private musicas: IMusica[] = [
-    { id: '1',
+    {
+      id: '1',
       albumId: '1',
-      titulo: 'IMusica 1',
-      duracaoSegundos: 125,
+      titulo: 'The Emptiness Machine',
+      duracaoSegundos: 190,
       numeroFaixa: 1,
       explicito: false
     },
-
-    { id: '2',
+    {
+      id: '2',
       albumId: '1',
-      titulo: 'IMusica 2',
-      duracaoSegundos: 218,
+      titulo: 'Heavy Is the Crown',
+      duracaoSegundos: 167,
       numeroFaixa: 2,
       explicito: true
     },
-
-    { id: '3',
+    {
+      id: '3',
       albumId: '2',
-      titulo: 'IMusica 3',
-      duracaoSegundos: 651,
+      titulo: 'The Emptiness Machine',
+      duracaoSegundos: 190,
       numeroFaixa: 1,
-      explicito: true
+      explicito: false
     },
+    {
+      id: '4',
+      albumId: '3',
+      titulo: "Don't Panic",
+      duracaoSegundos: 137,
+      numeroFaixa: 1,
+      explicito: false
+    },
+    {
+      id: '5',
+      albumId: '3',
+      titulo: 'Yellow',
+      duracaoSegundos: 266,
+      numeroFaixa: 2,
+      explicito: false
+    }
+  ];
 
     { id: '4',
       albumId: '3',

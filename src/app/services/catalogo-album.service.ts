@@ -8,24 +8,24 @@ export class CatalogoAlbumService {
     {
       id: '1',
       bandaId: '1',
-      titulo: 'IAlbum 1',
-      anoLancamento: 2026,
+      titulo: 'From Zero',
+      anoLancamento: 2024,
       tipo: 'COMPLETO',
       imagemCapaUrl: ''
     },
     {
       id: '2',
       bandaId: '1',
-      titulo: 'IAlbum 2',
-      anoLancamento: 2002,
+      titulo: 'The Emptiness Machine',
+      anoLancamento: 2024,
       tipo: 'SINGLE',
       imagemCapaUrl: ''
     },
     {
       id: '3',
       bandaId: '2',
-      titulo: 'IAlbum 3',
-      anoLancamento: 1998,
+      titulo: 'Parachutes',
+      anoLancamento: 2000,
       tipo: 'COMPLETO',
       imagemCapaUrl: ''
     }

@@ -7,20 +7,20 @@ export class CatalogoBandaService {
   private bandas: IBanda[] = [
     {
       id: '1',
-      nome: 'IBanda 1',
-      generoMusical: 'Rock',
-      anoFormacao: 2000,
-      paisOrigem: 'Brasil',
-      biografia: 'Uma das bandas mais influentes do rock.',
+      nome: 'Linkin Park',
+      generoMusical: 'Rock Alternativo / Nu Metal',
+      anoFormacao: 1996,
+      paisOrigem: 'Estados Unidos',
+      biografia: 'Banda norte-americana conhecida por mesclar rock alternativo, eletrônico, rap e metal.',
       imagemPromocionalUrl: ''
     },
     {
       id: '2',
-      nome: 'IBanda 2',
-      generoMusical: 'Pop',
+      nome: 'Coldplay',
+      generoMusical: 'Pop Rock / Alternativo',
       anoFormacao: 1996,
       paisOrigem: 'Reino Unido',
-      biografia: 'IBanda britânica famosa por suas composições filosóficas.',
+      biografia: 'Banda britânica formada em Londres, famosa por melodias ao piano e refrães de estádio.',
       imagemPromocionalUrl: ''
     }
   ];
