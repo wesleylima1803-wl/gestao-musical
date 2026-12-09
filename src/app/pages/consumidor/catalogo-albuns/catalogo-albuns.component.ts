@@ -45,7 +45,7 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
   albumSelecionado: IAlbumView | null = null;
   carregando = false;
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.carregando = true;
 
     this.carregarBandas();
@@ -53,12 +53,12 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
     this.carregarMusicas();
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  carregarBandas(): void {
+  carregarBandas() {
     this.bandaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -68,7 +68,7 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
       });
   }
 
-  carregarAlbuns(): void {
+  carregarAlbuns() {
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -78,7 +78,7 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
       });
   }
 
-  carregarMusicas(): void {
+  carregarMusicas() {
     this.musicaService
       .getAll()
       .pipe(
@@ -91,7 +91,7 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
       });
   }
 
-  private viewAlbum(): void {
+  private viewAlbum() {
     this.albuns = this.listaAlbuns.map(album => {
       const banda = this.bandas.find(b => b.id === album.bandaId);
       const musicasDoAlbum = this.musicas
@@ -111,15 +111,15 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
       : null;
   }
 
-  carregarAlbum(albumId: string): void {
+  carregarAlbum(albumId: string) {
     this.router.navigate(['/consumidor/catalogo-albuns', albumId]);
   }
 
-  getAlbums(): void {
+  getAlbums() {
     this.router.navigate(['/consumidor/catalogo-albuns']);
   }
 
-  getBanda(bandaId: string): void {
+  getBanda(bandaId: string) {
     this.router.navigate(['/consumidor/catalogo-bandas', bandaId]);
   }
 }

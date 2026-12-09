@@ -51,7 +51,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
   musicas: IMusica[] = [];
   carregando = false;
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.carregando = true;
 
     this.carregarBandas();
@@ -59,12 +59,12 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     this.carregarMusicas()
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  carregarBandas(): void{
+  carregarBandas(){
     this.bandaService
       .getAll()
       .pipe(
@@ -76,7 +76,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       });
   }
 
-  carregarAlbuns(): void{
+  carregarAlbuns(){
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -85,7 +85,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       });
   }
 
-  carregarMusicas(): void {
+  carregarMusicas() {
     this.musicaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -121,7 +121,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     return this.musicaService.getPorAlbum(albumId).length;
   }
 
-  editarBanda(bandaId: string): void {
+  editarBanda(bandaId: string) {
     if (!this.ehAdmin() || !bandaId)
       return;
     this.router.navigate(['/admin/central-cadastros'], {
@@ -129,7 +129,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     });
   }
 
-  editarAlbum(albumId: string): void {
+  editarAlbum(albumId: string) {
     if (!this.ehAdmin() || !albumId)
       return;
     this.router.navigate(['/admin/central-cadastros'], {
@@ -137,7 +137,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     });
   }
 
-  editarMusica(musicaId: string): void {
+  editarMusica(musicaId: string) {
     if (!this.ehAdmin() || !musicaId)
       return;
     this.router.navigate(['/admin/central-cadastros'], {
@@ -145,7 +145,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
     });
   }
 
-  excluirBanda(banda: IBanda): void {
+  excluirBanda(banda: IBanda) {
     if (!this.ehAdmin())
       return;
 
@@ -177,7 +177,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       });
   }
 
-  excluirAlbum(album: IAlbum): void {
+  excluirAlbum(album: IAlbum) {
     if (!this.ehAdmin())
       return;
 
@@ -207,7 +207,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       });
   }
 
-  excluirMusica(musica: IMusica): void {
+  excluirMusica(musica: IMusica) {
     if (!this.ehAdmin())
       return;
 

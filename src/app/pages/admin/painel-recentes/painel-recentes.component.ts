@@ -41,16 +41,16 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
   musicasRecentes: IMusica[] = [];
   carregando = false;
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.carregarPainelRecentes();
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  private carregarPainelRecentes(): void {
+  private carregarPainelRecentes() {
     this.carregando = true;
 
     this.carregarBandasRecentes();
@@ -58,7 +58,7 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
     this.carregarMusicasRecentes();
   }
 
-  private carregarBandasRecentes(): void {
+  private carregarBandasRecentes() {
     this.bandaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -76,7 +76,7 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarAlbunsRecentes(): void {
+  private carregarAlbunsRecentes() {
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -95,7 +95,7 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarMusicasRecentes(): void {
+  private carregarMusicasRecentes() {
     this.musicaService
       .getAll()
       .pipe(
@@ -125,7 +125,7 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
       });
   }
 
-  editarItem(tipo: 'banda' | 'album' | 'musica', id: string): void {
+  editarItem(tipo: 'banda' | 'album' | 'musica', id: string) {
     this.router.navigate(['/admin/central-cadastros'], {
       queryParams: { tipo, id }
     });

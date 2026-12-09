@@ -5,7 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class NotificacaoService {
   private snackBar = inject(MatSnackBar);
 
-  sucesso(mensagem: string): void {
+  sucesso(mensagem: string) {
     this.snackBar.open(mensagem, 'Fechar', {
       duration: 5000,
       horizontalPosition: 'end',
@@ -14,7 +14,7 @@ export class NotificacaoService {
     });
   }
 
-  erro(mensagem: string): void {
+  erro(mensagem: string) {
     this.snackBar.open(mensagem, 'Fechar', {
       duration: 10000,
       horizontalPosition: 'end',

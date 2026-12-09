@@ -81,7 +81,7 @@ export class CatalogoAlbumService {
     );
   }
 
-  excluirPorBanda(bandaId: string): void {
+  excluirPorBanda(bandaId: string) {
     this.albuns = this.albuns.filter(a => a.bandaId !== bandaId);
   }
 }

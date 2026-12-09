@@ -42,12 +42,12 @@ export class LoginComponent implements OnDestroy {
     senha: ['', [Validators.required]]
   });
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  entrar(): void {
+  entrar() {
     if (this.carregando) {
       return;
     }

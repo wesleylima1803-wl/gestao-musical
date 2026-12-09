@@ -96,7 +96,7 @@ export class CatalogoMusicaService {
     );
   }
 
-  excluirPorAlbum(albumId: string): void {
+  excluirPorAlbum(albumId: string) {
     this.musicas = this.musicas.filter(m => m.albumId !== albumId);
   }
 }

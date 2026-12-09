@@ -42,7 +42,7 @@ export class AuthService {
     );
   }
 
-  logout(): void {
+  logout() {
     this.usuarioAtual = null;
   }
 

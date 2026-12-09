@@ -87,7 +87,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     explicito: [false]
   });
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.carregando = true;
 
     this.carregarCadastrosBanda();
@@ -95,12 +95,12 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     this.carregarCadastrosMusicas();
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  private carregarCadastrosBanda(): void {
+  private carregarCadastrosBanda() {
     this.bandaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -117,7 +117,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarCadastrosAlbuns(): void {
+  private carregarCadastrosAlbuns() {
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -133,7 +133,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarCadastrosMusicas(): void {
+  private carregarCadastrosMusicas() {
     this.musicaService
       .getAll()
       .pipe(
@@ -152,7 +152,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   }
 
 
-  private carregarEdicao(): void {
+  private carregarEdicao() {
     const tipo = this.route.snapshot.queryParamMap.get('tipo');
     const id = this.route.snapshot.queryParamMap.get('id');
 
@@ -165,7 +165,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     }
   }
 
-  aoSelecionarBandaNaMusica(bandaId: string): void {
+  aoSelecionarBandaNaMusica(bandaId: string) {
     this.albunsDaBandaSelecionada = this.albuns.filter(a => a.bandaId === bandaId);
 
     this.musicaForm.controls.albumId.setValue('');
@@ -177,7 +177,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     }
   }
 
-  private carregarBandaParaEdicao(id: string): void {
+  private carregarBandaParaEdicao(id: string) {
     const banda = this.bandas.find(b => b.id === id);
     if (!banda) {
       return;
@@ -195,7 +195,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     });
   }
 
-  private carregarAlbumParaEdicao(id: string): void {
+  private carregarAlbumParaEdicao(id: string) {
     const album = this.albuns.find(a => a.id === id);
     if (!album) {
       return;
@@ -213,7 +213,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     this.albumForm.controls.bandaId.disable();
   }
 
-  private carregarMusicaParaEdicao(id: string): void {
+  private carregarMusicaParaEdicao(id: string) {
     const musica = this.musicas.find(m => m.id === id);
     if (!musica) {
       return;
@@ -242,7 +242,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     this.musicaForm.controls.albumId.disable();
   }
 
-  salvarBanda(): void {
+  salvarBanda() {
     if (this.bandaForm.invalid || this.carregando) {
       return;
     }
@@ -278,7 +278,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  salvarAlbum(): void {
+  salvarAlbum() {
     if (this.albumForm.invalid || this.carregando) {
       return;
     }
@@ -316,7 +316,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  salvarMusica(): void {
+  salvarMusica() {
     if (this.musicaForm.invalid || this.carregando) {
       return;
     }
@@ -360,7 +360,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  cancelarEdicao(): void {
+  cancelarEdicao() {
     this.router.navigate(['/admin/catalogo-geral']);
   }
 }

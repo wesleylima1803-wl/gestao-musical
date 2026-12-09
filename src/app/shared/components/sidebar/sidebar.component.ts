@@ -36,7 +36,7 @@ export class SidebarComponent {
     return this.authService.ehAdmin();
   }
 
-  sair(): void {
+  sair(){
     this.authService.logout();
     this.router.navigate(['/login']);
   }
