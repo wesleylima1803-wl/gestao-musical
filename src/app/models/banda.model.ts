@@ -1,5 +1,3 @@
-import {IAlbum} from "./album.model";
-
 export interface IBanda {
   id: string;
   nome: string;

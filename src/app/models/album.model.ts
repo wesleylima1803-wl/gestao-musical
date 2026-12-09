@@ -11,5 +11,5 @@ export interface IAlbum {
   tipo: TipoAlbum;
   imagemCapaUrl: string;
   banda?: IBanda;
-  musica?: IMusica[];
+  musicas?: IMusica[];
 }
