@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/login/login.component';
+import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/admin.guard';
 import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
 import { CatalogoGeralComponent } from './pages/admin/catalogo-geral/catalogo-geral.component';
 import { CentralCadastrosComponent } from './pages/admin/central-cadastros/central-cadastros.component';
@@ -20,18 +22,22 @@ export const routes: Routes = [
   {
     path: '',
     component: SidebarComponent,
+    canActivate: [authGuard],
     children: [
       {
         path: 'admin/painel-recentes',
-        component: PainelRecentesComponent
+        component: PainelRecentesComponent,
+        canActivate: [adminGuard]
       },
       {
         path: 'admin/central-cadastros',
-        component: CentralCadastrosComponent
+        component: CentralCadastrosComponent,
+        canActivate: [adminGuard]
       },
       {
         path: 'admin/catalogo-geral',
-        component: CatalogoGeralComponent
+        component: CatalogoGeralComponent,
+        canActivate: [adminGuard]
       },
       {
         path: 'consumidor/bandas',
