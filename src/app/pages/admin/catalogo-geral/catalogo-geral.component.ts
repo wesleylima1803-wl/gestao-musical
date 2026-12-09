@@ -20,6 +20,7 @@ import { NotificacaoService } from '../../../services/notificacao.service';
 import { AuthService } from '../../../services/auth.service';
 import { DeleteConfirmacaoComponent } from '../../../shared/components/delete-confirmacao/delete-confirmacao.component';
 import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
+import {MatProgressBar} from "@angular/material/progress-bar";
 
 @Component({
   selector: 'app-catalogo-geral',
@@ -31,7 +32,8 @@ import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
     MatIconModule,
     MatDialogModule,
     MatProgressSpinnerModule,
-    DuracaoPipe
+    DuracaoPipe,
+    MatProgressBar
   ],
   templateUrl: './catalogo-geral.component.html',
   styleUrl: './catalogo-geral.component.scss'
