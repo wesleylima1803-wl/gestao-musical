@@ -78,7 +78,7 @@ export class LoginComponent implements OnDestroy {
           if (usuario.perfil === 'ADMINISTRADOR') {
             this.router.navigate(['/admin/painel-recentes']);
           } else {
-            this.router.navigate(['/consumidor/bandas']);
+            this.router.navigate(['/consumidor/catalogo-bandas']);
           }
         },
         error: erro => {

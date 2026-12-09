@@ -40,31 +40,22 @@ export const routes: Routes = [
         canActivate: [adminGuard]
       },
       {
-        path: 'consumidor/bandas',
+        path: 'consumidor/catalogo-bandas',
         component: CatalogoBandasComponent
       },
       {
-        path: 'consumidor/bandas/:bandaId',
+        path: 'consumidor/catalogo-bandas/:bandaId',
         component: CatalogoBandasComponent
-      },
-      {
-        path: 'consumidor/albuns',
-        component: CatalogoAlbunsComponent
-      },
-      {
-        path: 'consumidor/albuns/:albumId',
-        component: CatalogoAlbunsComponent
       },
       {
         path: 'consumidor/catalogo-albuns',
-        redirectTo: 'consumidor/albuns',
-        pathMatch: 'full'
+        component: CatalogoAlbunsComponent
       },
       {
-        path: 'consumidor/catalogo-bandas',
-        redirectTo: 'consumidor/bandas',
-        pathMatch: 'full'
-      }
+        path: 'consumidor/catalogo-albuns/:albumId',
+        component: CatalogoAlbunsComponent
+      },
+
     ]
   },
   {

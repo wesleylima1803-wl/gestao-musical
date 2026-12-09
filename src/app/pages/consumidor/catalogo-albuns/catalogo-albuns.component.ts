@@ -112,14 +112,14 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
   }
 
   carregarAlbum(albumId: string): void {
-    this.router.navigate(['/consumidor/albuns', albumId]);
+    this.router.navigate(['/consumidor/catalogo-albuns', albumId]);
   }
 
   getAlbums(): void {
-    this.router.navigate(['/consumidor/albuns']);
+    this.router.navigate(['/consumidor/catalogo-albuns']);
   }
 
   getBanda(bandaId: string): void {
-    this.router.navigate(['/consumidor/bandas', bandaId]);
+    this.router.navigate(['/consumidor/catalogo-bandas', bandaId]);
   }
 }
