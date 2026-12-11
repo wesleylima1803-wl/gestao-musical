@@ -12,7 +12,7 @@ export const authGuard: CanActivateFn = () => {
     return true;
   }
 
-  notificacao.erro('Você precisa fazer login para acessar esta página.');
+  notificacao.erro('Você precisa fazer login para acessar o sistema.');
 
   router.navigate(['/login']);
 

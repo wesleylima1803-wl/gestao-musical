@@ -20,6 +20,7 @@ import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
 import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
 import { NotificacaoService } from '../../../services/notificacao.service';
+import {MatProgressBar} from "@angular/material/progress-bar";
 
 @Component({
   selector: 'app-central-cadastros',
@@ -34,7 +35,8 @@ import { NotificacaoService } from '../../../services/notificacao.service';
     MatCheckboxModule,
     MatButtonModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatProgressBar
   ],
   templateUrl: './central-cadastros.component.html',
   styleUrl: './central-cadastros.component.scss'
@@ -151,7 +153,6 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-
   private carregarEdicao() {
     const tipo = this.route.snapshot.queryParamMap.get('tipo');
     const id = this.route.snapshot.queryParamMap.get('id');
@@ -266,7 +267,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           if (this.idBandaEdit) {
-            this.notificacao.sucesso('Banda atualizada com sucesso!');
+            this.notificacao.sucesso('Banda editada com sucesso!');
             this.router.navigate(['/admin/catalogo-geral']);
           } else {
             this.notificacao.sucesso('Banda cadastrada com sucesso!');
@@ -305,7 +306,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
         next: () => {
           if (this.idAlbumEdit) {
             this.notificacao.sucesso('Álbum atualizado com sucesso!');
-            this.router.navigate(['/admin/catalogo-geral']);
+            this.router.navigate(['/admin/painel-recentes']);
           } else {
             this.notificacao.sucesso('Álbum cadastrado com sucesso!');
             this.albumForm.reset({ anoLancamento: new Date().getFullYear(), tipo: 'COMPLETO' });
@@ -361,6 +362,6 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   }
 
   cancelarEdicao() {
-    this.router.navigate(['/admin/catalogo-geral']);
+    this.router.navigate(['/admin/painel-recentes']);
   }
 }

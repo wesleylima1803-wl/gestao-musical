@@ -13,6 +13,7 @@ import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
 import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
 import { NotificacaoService } from '../../../services/notificacao.service';
+import {MatProgressBar} from "@angular/material/progress-bar";
 
 @Component({
   selector: 'app-painel-recentes',
@@ -20,7 +21,8 @@ import { NotificacaoService } from '../../../services/notificacao.service';
   imports: [
     MatCardModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatProgressBar
   ],
   templateUrl: './painel-recentes.component.html',
   styleUrl: './painel-recentes.component.scss'

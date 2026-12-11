@@ -163,7 +163,8 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       .afterClosed()
       .pipe(takeUntil(this.destroy$))
       .subscribe(exclusaoConfirmada => {
-        if (!exclusaoConfirmada) return;
+        if (!exclusaoConfirmada)
+          return;
 
         const albunsDaBanda = this.albumService.getPorBanda(banda.id);
         albunsDaBanda.forEach(album => this.musicaService.excluirPorAlbum(album.id));
@@ -195,7 +196,8 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
       .afterClosed()
       .pipe(takeUntil(this.destroy$))
       .subscribe(exclusaoConfirmada => {
-        if (!exclusaoConfirmada) return;
+        if (!exclusaoConfirmada)
+          return;
 
         this.musicaService.excluirPorAlbum(album.id);
 
