@@ -10,12 +10,12 @@
 
 .sidebar-header {
   text-align: center;
-  padding: 20px 16px;
+  margin-top: 10px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 
   .marca h2 {
     margin: 0 0 12px;
-    font-size: 1.2rem;
+    font-size: 28px;
     font-weight: 600;
   }
 
@@ -25,13 +25,13 @@
     gap: 4px;
 
     strong {
-      font-size: 20px;
+      font-size: 24px;
     }
 
     .perfil-badge {
+      padding: 10px;
       align-self: center;
       font-size: 0.75rem;
-      padding: px 8px;
       border-radius: 12px;
       background-color: rgba(0, 0, 0, 0.08);
     }
