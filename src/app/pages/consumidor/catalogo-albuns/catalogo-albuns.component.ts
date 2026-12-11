@@ -15,6 +15,7 @@ import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
 import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
 import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
+import {MatProgressBar} from "@angular/material/progress-bar";
 
 @Component({
   selector: 'app-catalogo-albuns',
@@ -24,7 +25,8 @@ import { DuracaoPipe } from '../../../shared/pipes/formatar-duracao.pipe';
     MatCardModule,
     MatButtonModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatProgressBar
   ],
   templateUrl: './catalogo-albuns.component.html',
   styleUrl: './catalogo-albuns.component.scss'

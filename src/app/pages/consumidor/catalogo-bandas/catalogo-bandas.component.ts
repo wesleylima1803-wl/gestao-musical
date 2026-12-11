@@ -14,6 +14,7 @@ import { IMusica } from '../../../models/musica.model';
 import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
 import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
+import {MatProgressBar} from "@angular/material/progress-bar";
 
 @Component({
   selector: 'app-catalogo-bandas',
@@ -22,11 +23,13 @@ import { CatalogoMusicaService } from '../../../services/catalogo-musica.service
     MatCardModule,
     MatButtonModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatProgressBar
   ],
   templateUrl: './catalogo-bandas.component.html',
   styleUrl: './catalogo-bandas.component.scss'
 })
+
 export class CatalogoBandasComponent implements OnInit, OnDestroy {
   private bandaService = inject(CatalogoBandaService);
   private albumService = inject(CatalogoAlbumService);
