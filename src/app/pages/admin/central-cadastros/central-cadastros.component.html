@@ -68,12 +68,16 @@
 
             <div class="acoes-form campo-largura-total">
               @if (idBandaEdit) {
-                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]="carregando">
-                  Cancelar
+                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]="salvando">
+                    Cancelar
                 </button>
               }
-              <button mat-raised-button color="primary" type="submit" [disabled]="bandaForm.invalid || carregando">
-                {{ idBandaEdit ? 'Salvar Alterações' : 'Cadastrar Banda' }}
+              <button mat-raised-button color="primary" type="submit" [disabled]="bandaForm.invalid || salvando">
+                @if (salvando) {
+                  <mat-spinner diameter = "20"></mat-spinner>
+                } @else {
+                  {{ idBandaEdit ? 'Salvar Alterações' : 'Cadastrar Banda' }}
+                }
               </button>
             </div>
           </form>

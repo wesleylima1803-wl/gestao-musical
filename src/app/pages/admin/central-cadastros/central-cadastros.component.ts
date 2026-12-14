@@ -57,6 +57,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   albunsDaBandaSelecionada: IAlbum[] = [];
 
   carregando = false;
+  salvando = false;
   abaAtual = 0;
 
   idBandaEdit: string | null = null;
@@ -244,11 +245,11 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   }
 
   salvarBanda() {
-    if (this.bandaForm.invalid || this.carregando) {
+    if (this.bandaForm.invalid || this.salvando) {
       return;
     }
 
-    this.carregando = true;
+    this.salvando = true;
     const dados = this.bandaForm.getRawValue();
     const banda: IBanda = {
       id: this.idBandaEdit ?? '',
@@ -260,7 +261,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     salvar$
       .pipe(
         finalize(() => {
-          this.carregando = false;
+          this.salvando = false;
         }),
         takeUntil(this.destroy$)
       )
