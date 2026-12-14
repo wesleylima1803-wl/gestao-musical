@@ -219,12 +219,12 @@
 
             <div class="acoes-form campo-largura-total">
               @if (idMusicaEdit) {
-                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]="carregando">
+                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]="salvando">
                   Cancelar
                 </button>
               }
-              <button mat-raised-button color="primary" type="submit" [disabled]="musicaForm.invalid || carregando">
-                @if (salvando){
+              <button mat-raised-button color="primary" type="submit" [disabled]="musicaForm.invalid || salvando">
+                @if (salvando) {
                   <mat-spinner diameter="20"></mat-spinner>
                 } @else {
                   {{ idMusicaEdit ? 'Salvar Alterações' : 'Cadastrar Música' }}
