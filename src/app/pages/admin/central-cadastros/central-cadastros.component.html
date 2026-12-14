@@ -7,7 +7,7 @@
   </header>
   @if (carregando) {
     <div class="loading-box">
-      <mat-progress-bar></mat-progress-bar>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
     </div>
   } @else {
   <mat-tab-group [(selectedIndex)]="abaAtual">
@@ -209,7 +209,7 @@
                 <mat-error>Duração é obrigatória.</mat-error>
               }
               @if (musicaForm.controls.duracaoSegundos.hasError('min') && musicaForm.controls.duracaoSegundos.touched) {
-                <mat-error>Deve ser no mínimo 1 segundo.</mat-error>
+                <mat-error>Deve ter no mínimo 1 segundo.</mat-error>
               }
             </mat-form-field>
 

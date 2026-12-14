@@ -95,14 +95,14 @@ export class CatalogoAlbunsComponent implements OnInit, OnDestroy {
 
   private viewAlbum() {
     this.albuns = this.listaAlbuns.map(album => {
-      const banda = this.bandas.find(b => b.id === album.bandaId);
+      const bandaDoAlbum = this.bandas.find(b => b.id === album.bandaId);
       const musicasDoAlbum = this.musicas
         .filter(m => m.albumId === album.id)
         .sort((a, b) => a.numeroFaixa - b.numeroFaixa);
 
       return {
         ...album,
-        bandaNome: banda?.nome ?? 'Banda não encontrada',
+        bandaNome: bandaDoAlbum?.nome ?? 'Banda não encontrada',
         musicas: musicasDoAlbum
       };
     });
