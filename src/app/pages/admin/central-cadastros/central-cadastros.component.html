@@ -138,12 +138,16 @@
 
             <div class="acoes-form campo-largura-total">
               @if (idAlbumEdit) {
-                <button mat-button type="button" (click)="cancelarEdicao()">
+                <button mat-button type="button" (click)="cancelarEdicao()" [disabled]= "salvando">
                   Cancelar
                 </button>
               }
-              <button mat-raised-button color="primary" type="submit" [disabled]="albumForm.invalid || carregando">
-                {{ idAlbumEdit ? 'Salvar Alterações' : 'Cadastrar Álbum' }}
+              <button mat-raised-button color="primary" type="submit" [disabled]="albumForm.invalid || salvando">
+                @if (salvando) {
+                  <mat-spinner diameter ="20"></mat-spinner>
+                } @else {
+                  {{ idAlbumEdit ? 'Salvar Alterações' : 'Cadastrar Álbum' }}
+                }
               </button>
             </div>
           </form>
@@ -220,7 +224,11 @@
                 </button>
               }
               <button mat-raised-button color="primary" type="submit" [disabled]="musicaForm.invalid || carregando">
-                {{ idMusicaEdit ? 'Salvar Alterações' : 'Cadastrar Música' }}
+                @if (salvando){
+                  <mat-spinner diameter="20"></mat-spinner>
+                } @else {
+                  {{ idMusicaEdit ? 'Salvar Alterações' : 'Cadastrar Música' }}
+                }
               </button>
             </div>
           </form>

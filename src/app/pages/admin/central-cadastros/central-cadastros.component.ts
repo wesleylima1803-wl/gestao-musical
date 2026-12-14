@@ -281,11 +281,11 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   }
 
   salvarAlbum() {
-    if (this.albumForm.invalid || this.carregando) {
+    if (this.albumForm.invalid || this.salvando) {
       return;
     }
 
-    this.carregando = true;
+    this.salvando = true;
     const dados = this.albumForm.getRawValue();
     const album: IAlbum = {
       id: this.idAlbumEdit ?? '',
@@ -299,7 +299,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     salvar$
       .pipe(
         finalize(() => {
-          this.carregando = false;
+          this.salvando = false;
         }),
         takeUntil(this.destroy$)
       )
@@ -319,11 +319,11 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
   }
 
   salvarMusica() {
-    if (this.musicaForm.invalid || this.carregando) {
+    if (this.musicaForm.invalid || this.salvando) {
       return;
     }
 
-    this.carregando = true;
+    this.salvando = true;
     const dados = this.musicaForm.getRawValue();
     const musica: IMusica = {
       id: this.idMusicaEdit ?? '',
@@ -341,7 +341,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     salvar$
       .pipe(
         finalize(() => {
-          this.carregando = false;
+          this.salvando = false;
         }),
         takeUntil(this.destroy$)
       )
