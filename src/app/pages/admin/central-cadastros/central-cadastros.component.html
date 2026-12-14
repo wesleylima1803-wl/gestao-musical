@@ -74,7 +74,7 @@
               }
               <button mat-raised-button color="primary" type="submit" [disabled]="bandaForm.invalid || salvando">
                 @if (salvando) {
-                  <mat-spinner diameter = "20"></mat-spinner>
+                  <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
                 } @else {
                   {{ idBandaEdit ? 'Salvar Alterações' : 'Cadastrar Banda' }}
                 }
@@ -144,7 +144,7 @@
               }
               <button mat-raised-button color="primary" type="submit" [disabled]="albumForm.invalid || salvando">
                 @if (salvando) {
-                  <mat-spinner diameter ="20"></mat-spinner>
+                  <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
                 } @else {
                   {{ idAlbumEdit ? 'Salvar Alterações' : 'Cadastrar Álbum' }}
                 }
@@ -225,7 +225,7 @@
               }
               <button mat-raised-button color="primary" type="submit" [disabled]="musicaForm.invalid || salvando">
                 @if (salvando) {
-                  <mat-spinner diameter="20"></mat-spinner>
+                  <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
                 } @else {
                   {{ idMusicaEdit ? 'Salvar Alterações' : 'Cadastrar Música' }}
                 }

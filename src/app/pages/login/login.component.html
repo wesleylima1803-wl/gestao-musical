@@ -32,7 +32,7 @@
           class="btn-entrar"
           [disabled]="form.invalid || carregando">
           @if (carregando) {
-            <mat-spinner diameter="20"></mat-spinner>
+            <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
           } @else {
             <span>Entrar</span>
           }
