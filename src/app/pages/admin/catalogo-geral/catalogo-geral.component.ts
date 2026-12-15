@@ -202,7 +202,6 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
           return;
 
         this.musicaService.excluirPorAlbum(album.id);
-
         this.albumService
           .excluir(album.id)
           .pipe(takeUntil(this.destroy$))
@@ -215,23 +214,19 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
   }
 
   excluirMusica(musica: IMusica) {
-    if (!this.ehAdmin())
-      return;
+    if (!this.ehAdmin()) return;
 
     const dialogRef = this.dialog.open(DeleteConfirmacaoComponent, {
       width: '600px',
       data: {
         titulo: 'Excluir Música',
         mensagem: `Deseja excluir a música "${musica.titulo}"?`
-      }
-    });
-
+      }});
     dialogRef
       .afterClosed()
       .pipe(takeUntil(this.destroy$))
       .subscribe(exclusaoConfirmada => {
         if (!exclusaoConfirmada) return;
-
         this.musicaService
           .excluir(musica.id)
           .pipe(takeUntil(this.destroy$))

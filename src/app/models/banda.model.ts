@@ -1,3 +1,5 @@
+import { IAlbum } from './album.model';
+
 export interface IBanda {
   id: string;
   nome: string;
@@ -6,4 +8,5 @@ export interface IBanda {
   paisOrigem: string;
   biografia: string;
   imagemPromocionalUrl: string;
+  albuns?: IAlbum[];
 }

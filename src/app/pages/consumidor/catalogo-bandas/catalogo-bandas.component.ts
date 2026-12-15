@@ -38,11 +38,11 @@ export class CatalogoBandasComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private destroy$ = new Subject<void>();
 
-  private listaBandas: IBanda[] = [];
+  private bandas: IBanda[] = [];
   private albuns: IAlbum[] = [];
   private musicas: IMusica[] = [];
 
-  bandas: IBandaView[] = [];
+  bandaView: IBandaView[] = [];
   bandaSelecionada: IBandaView | null = null;
   carregando = false;
 
@@ -63,7 +63,7 @@ export class CatalogoBandasComponent implements OnInit, OnDestroy {
       .getAll()
       .pipe(takeUntil(this.destroy$))
       .subscribe(bandas => {
-        this.listaBandas = bandas;
+        this.bandas = bandas;
         this.viewBandas();
       });
   }
@@ -92,7 +92,7 @@ export class CatalogoBandasComponent implements OnInit, OnDestroy {
   }
 
   private viewBandas(){
-    this.bandas = this.listaBandas.map(banda => {
+    this.bandaView = this.bandas.map(banda => {
       const albunsDaBanda = this.albuns.filter(a => a.bandaId === banda.id);
       const idsAlbuns = new Set(albunsDaBanda.map(a => a.id));
       const musicasDaBanda = this.musicas.filter(m => idsAlbuns.has(m.albumId));
@@ -107,7 +107,7 @@ export class CatalogoBandasComponent implements OnInit, OnDestroy {
 
     const bandaId = this.route.snapshot.paramMap.get('bandaId');
     this.bandaSelecionada = bandaId
-      ? this.bandas.find(b => b.id === bandaId) ?? null
+      ? this.bandaView.find(b => b.id === bandaId) ?? null
       : null;
   }
 

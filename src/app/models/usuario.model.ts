@@ -4,6 +4,6 @@ export interface IUsuario {
   id: string;
   nomeCompleto: string;
   email: string;
-  senha?: string;
+  senha: string;
   perfil: Perfil;
 }

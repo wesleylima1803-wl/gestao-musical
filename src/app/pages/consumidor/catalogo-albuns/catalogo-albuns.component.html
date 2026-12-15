@@ -10,7 +10,7 @@
       </button>
 
       <button mat-button color="primary" (click)="getBanda(album.bandaId)">
-        Banda: {{ album.banda }}
+        Banda: {{ album.bandaNome }}
       </button>
     </div>
 
@@ -24,7 +24,7 @@
       <mat-card-header>
         <mat-card-title>{{ album.titulo }}</mat-card-title>
         <mat-card-subtitle>
-          {{ album.banda }} - {{ album.tipo === 'SINGLE' ? 'Single' : 'Álbum Completo' }} - {{ album.anoLancamento }}
+          {{ album.bandaNome }} - {{ album.tipo === 'SINGLE' ? 'Single' : 'Álbum Completo' }} - {{ album.anoLancamento }}
         </mat-card-subtitle>
       </mat-card-header>
 
@@ -75,7 +75,7 @@
 
           <mat-card-header>
             <mat-card-title>{{ album.titulo }}</mat-card-title>
-            <mat-card-subtitle>{{ album.banda }} - {{ album.anoLancamento }}</mat-card-subtitle>
+            <mat-card-subtitle>{{ album.bandaNome }} - {{ album.anoLancamento }}</mat-card-subtitle>
           </mat-card-header>
 
           <mat-card-content>
