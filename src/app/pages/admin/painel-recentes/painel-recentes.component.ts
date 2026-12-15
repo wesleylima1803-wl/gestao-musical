@@ -68,8 +68,6 @@ export class PainelRecentesComponent implements OnInit, OnDestroy {
         next: bandas => {
           this.bandas = bandas;
           this.bandasRecentes = bandas.slice(0, this.qtdRecentes);
-          this.carregarAlbunsRecentes();
-          this.carregarMusicasRecentes()
         },
         error: () => {
           this.carregando = false;

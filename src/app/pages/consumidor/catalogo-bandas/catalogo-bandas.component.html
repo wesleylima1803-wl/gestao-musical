@@ -14,11 +14,11 @@
       <img
         mat-card-image
         [src]="banda.imagemPromocionalUrl"
-        [alt]="banda.bandaNome"
+        [alt]="banda.nome"
         class="capa-detalhe-img" />
 
       <mat-card-header>
-        <mat-card-title>{{ banda.bandaNome }}</mat-card-title>
+        <mat-card-title>{{ banda.nome }}</mat-card-title>
         <mat-card-subtitle>
           Gênero: {{ banda.generoMusical }} - País de Origem: {{ banda.paisOrigem }} - Ano de Fundação: {{ banda.anoFormacao }}
         </mat-card-subtitle>
@@ -74,11 +74,11 @@
           <img
             mat-card-image
             [src]="banda.imagemPromocionalUrl"
-            [alt]="banda.bandaNome"
+            [alt]="banda.nome"
             class="card-img" />
 
           <mat-card-header>
-            <mat-card-title>{{ banda.bandaNome }}</mat-card-title>
+            <mat-card-title>{{ banda.nome }}</mat-card-title>
             <mat-card-subtitle>Gênero: {{ banda.generoMusical }} - Ano de Formação: {{ banda.anoFormacao }}</mat-card-subtitle>
           </mat-card-header>
 

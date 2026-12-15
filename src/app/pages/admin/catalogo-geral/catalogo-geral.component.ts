@@ -175,6 +175,8 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
           .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
             this.carregarBandas();
+            this.carregarAlbuns();
+            this.carregarMusicas();
             this.notificacao.sucesso('Banda excluída com sucesso!');
           });
       });
@@ -206,6 +208,7 @@ export class CatalogoGeralComponent implements OnInit, OnDestroy {
           .pipe(takeUntil(this.destroy$))
           .subscribe(() => {
             this.carregarAlbuns();
+            this.carregarMusicas();
             this.notificacao.sucesso('Álbum excluído com sucesso!');
           });
       });

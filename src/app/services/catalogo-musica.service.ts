@@ -53,10 +53,6 @@ export class CatalogoMusicaService {
     return of([...this.musicas]).pipe(delay(500));
   }
 
-  getPorId(id: string): IMusica | undefined {
-    return this.musicas.find(m => m.id === id);
-  }
-
   getPorAlbum(albumId: string): IMusica[] {
     return this.musicas.filter(m => m.albumId === albumId);
   }
@@ -76,7 +72,8 @@ export class CatalogoMusicaService {
       delay(500),
       map(() => {
         const musica = this.musicas.find(m => m.id === musicaEditada.id);
-        if (!musica) return;
+        if (!musica)
+          return;
 
         musica.albumId = musicaEditada.albumId;
         musica.titulo = musicaEditada.titulo;
