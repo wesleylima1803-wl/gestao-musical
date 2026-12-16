@@ -14,7 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { IBanda } from '../../../models/banda.model';
-import { IAlbum } from '../../../models/album.model';
+import {IAlbum, TipoAlbum} from '../../../models/album.model';
 import { IMusica } from '../../../models/musica.model';
 import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
@@ -77,7 +77,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     bandaId: ['', Validators.required],
     titulo: ['', Validators.required],
     anoLancamento: [new Date().getFullYear(), [Validators.required, Validators.min(1900)]],
-    tipo: ['COMPLETO' as 'COMPLETO' | 'SINGLE', Validators.required],
+    tipo: ['COMPLETO' as TipoAlbum, Validators.required],
     imagemCapaUrl: ['', Validators.required]
   });
 
@@ -110,8 +110,6 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       .subscribe({
         next: bandas => {
           this.bandas = bandas;
-          this.carregarCadastrosAlbuns();
-          this.carregarCadastrosMusicas();
         },
         error: () => {
           this.carregando = false;
@@ -127,7 +125,6 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       .subscribe({
         next: albuns => {
           this.albuns = albuns;
-          this.carregarCadastrosMusicas();
         },
         error: () => {
           this.carregando = false;
@@ -209,7 +206,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       bandaId: album.bandaId,
       titulo: album.titulo,
       anoLancamento: album.anoLancamento,
-      tipo: album.tipo as 'COMPLETO' | 'SINGLE',
+      tipo: album.tipo as TipoAlbum,
       imagemCapaUrl: album.imagemCapaUrl
     });
     this.albumForm.controls.bandaId.disable();
