@@ -1,0 +1,82 @@
+<mat-card class="form-card">
+  @if (salvando) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <mat-card-content>
+    <form [formGroup]="musicaForm" (ngSubmit)="salvar()" class="form-grid">
+      <mat-form-field>
+        <mat-label>Banda</mat-label>
+        <mat-select formControlName="bandaId" (selectionChange)="aoSelecionarBandaNaMusica($event.value)">
+          @for (banda of bandas; track banda.id) {
+            <mat-option [value]="banda.id">{{ banda.nome }}</mat-option>
+          }
+        </mat-select>
+        @if (musicaForm.controls.bandaId.hasError('required') && musicaForm.controls.bandaId.touched) {
+          <mat-error>Selecione uma banda.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Álbum</mat-label>
+        <mat-select formControlName="albumId">
+          @for (album of albunsDaBandaSelecionada; track album.id) {
+            <mat-option [value]="album.id">{{ album.titulo }}</mat-option>
+          }
+        </mat-select>
+        @if (musicaForm.controls.albumId.hasError('required') && musicaForm.controls.albumId.touched) {
+          <mat-error>Selecione um álbum.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="campo-largura-total">
+        <mat-label>Título da Música</mat-label>
+        <input matInput formControlName="titulo" />
+        @if (musicaForm.controls.titulo.hasError('required') && musicaForm.controls.titulo.touched) {
+          <mat-error>Título é obrigatório.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Número da Faixa</mat-label>
+        <input matInput type="number" formControlName="numeroFaixa" />
+        @if (musicaForm.controls.numeroFaixa.hasError('required') && musicaForm.controls.numeroFaixa.touched) {
+          <mat-error>Número da faixa é obrigatório.</mat-error>
+        }
+        @if (musicaForm.controls.numeroFaixa.hasError('min') && musicaForm.controls.numeroFaixa.touched) {
+          <mat-error>Deve ser no mínimo 1.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Duração (segundos)</mat-label>
+        <input matInput type="number" formControlName="duracaoSegundos" />
+        @if (musicaForm.controls.duracaoSegundos.hasError('required') && musicaForm.controls.duracaoSegundos.touched) {
+          <mat-error>Duração é obrigatória.</mat-error>
+        }
+        @if (musicaForm.controls.duracaoSegundos.hasError('min') && musicaForm.controls.duracaoSegundos.touched) {
+          <mat-error>Deve ser no mínimo 1 segundo.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="campo-largura-total">
+        <mat-checkbox formControlName="explicito">Conteúdo Explícito</mat-checkbox>
+      </div>
+
+      <div class="acoes-form campo-largura-total">
+        @if (musica) {
+          <button mat-button type="button" (click)="cancelar()" [disabled]="salvando">
+            Cancelar
+          </button>
+        }
+        <button mat-raised-button color="primary" type="submit" [disabled]="musicaForm.invalid || salvando">
+          @if (salvando) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            {{ musica ? 'Salvar Alterações' : 'Cadastrar Música' }}
+          }
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,38 @@
+.form-card {
+  margin-top: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.campo-largura-total {
+  grid-column: 1 / -1;
+}
+
+.acoes-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+
+  // evita o botão "encolher" quando o texto vira spinner
+  button[type='submit'] {
+    min-width: 170px;
+  }
+
+  // spinner visível dentro do botão azul (ajuste a cor se o seu tema for outro)
+  button[type='submit'] mat-spinner {
+    margin: 0 auto;
+    --mdc-circular-progress-active-indicator-color: #fff;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

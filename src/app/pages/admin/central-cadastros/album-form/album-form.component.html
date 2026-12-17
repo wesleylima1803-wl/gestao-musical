@@ -1,0 +1,71 @@
+<mat-card class="form-card">
+  @if (salvando) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <mat-card-content>
+    <form [formGroup]="albumForm" (ngSubmit)="salvar()" class="form-grid">
+      <mat-form-field>
+        <mat-label>Banda</mat-label>
+        <mat-select formControlName="bandaId">
+          @for (banda of bandas; track banda.id) {
+            <mat-option [value]="banda.id">{{ banda.nome }}</mat-option>
+          }
+        </mat-select>
+        @if (albumForm.controls.bandaId.hasError('required') && albumForm.controls.bandaId.touched) {
+          <mat-error>Selecione uma banda.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Título do Álbum</mat-label>
+        <input matInput formControlName="titulo" />
+        @if (albumForm.controls.titulo.hasError('required') && albumForm.controls.titulo.touched) {
+          <mat-error>Título é obrigatório.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Ano de Lançamento</mat-label>
+        <input matInput type="number" formControlName="anoLancamento" />
+        @if (albumForm.controls.anoLancamento.hasError('required') && albumForm.controls.anoLancamento.touched) {
+          <mat-error>Ano de lançamento é obrigatório.</mat-error>
+        }
+        @if (albumForm.controls.anoLancamento.hasError('min') && albumForm.controls.anoLancamento.touched) {
+          <mat-error>Ano deve ser a partir de 1900.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Tipo</mat-label>
+        <mat-select formControlName="tipo">
+          <mat-option value="COMPLETO">COMPLETO</mat-option>
+          <mat-option value="SINGLE">SINGLE</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="campo-largura-total">
+        <mat-label>URL da Capa</mat-label>
+        <input matInput formControlName="imagemCapaUrl" placeholder="https://..." />
+        @if (albumForm.controls.imagemCapaUrl.hasError('required') && albumForm.controls.imagemCapaUrl.touched) {
+          <mat-error>URL da capa é obrigatória.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="acoes-form campo-largura-total">
+        @if (album) {
+          <button mat-button type="button" (click)="cancelar()" [disabled]="salvando">
+            Cancelar
+          </button>
+        }
+        <button mat-raised-button color="primary" type="submit" [disabled]="albumForm.invalid || salvando">
+          @if (salvando) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            {{ album ? 'Salvar Alterações' : 'Cadastrar Álbum' }}
+          }
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

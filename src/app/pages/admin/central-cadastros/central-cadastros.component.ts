@@ -1,101 +1,61 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Subject, finalize, takeUntil } from 'rxjs';
 
 import { MatTabsModule } from '@angular/material/tabs';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatProgressBar } from '@angular/material/progress-bar';
 
 import { IBanda } from '../../../models/banda.model';
-import {IAlbum, TipoAlbum} from '../../../models/album.model';
+import { IAlbum } from '../../../models/album.model';
 import { IMusica } from '../../../models/musica.model';
 import { CatalogoBandaService } from '../../../services/catalogo-banda.service';
 import { CatalogoAlbumService } from '../../../services/catalogo-album.service';
 import { CatalogoMusicaService } from '../../../services/catalogo-musica.service';
 import { NotificacaoService } from '../../../services/notificacao.service';
-import {MatProgressBar} from "@angular/material/progress-bar";
+
+import { BandaFormComponent } from './banda-form/banda-form.component';
+import { AlbumFormComponent } from './album-form/album-form.component';
+import { MusicaFormComponent } from './musica-form/musica-form.component';
 
 @Component({
   selector: 'app-central-cadastros',
   standalone: true,
   imports: [
-    ReactiveFormsModule,
     MatTabsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatCheckboxModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-    MatProgressBar
+    MatProgressBar,
+    BandaFormComponent,
+    AlbumFormComponent,
+    MusicaFormComponent
   ],
   templateUrl: './central-cadastros.component.html',
   styleUrl: './central-cadastros.component.scss'
 })
 export class CentralCadastrosComponent implements OnInit, OnDestroy {
-  private formBuilder = inject(FormBuilder).nonNullable;
   private bandaService = inject(CatalogoBandaService);
   private albumService = inject(CatalogoAlbumService);
   private musicaService = inject(CatalogoMusicaService);
   private notificacao = inject(NotificacaoService);
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
   private destroy$ = new Subject<void>();
 
   bandas: IBanda[] = [];
   albuns: IAlbum[] = [];
   musicas: IMusica[] = [];
-  albunsDaBandaSelecionada: IAlbum[] = [];
+
+  // Item que está sendo editado (null = modo cadastro). Entregue aos filhos via @Input.
+  bandaEmEdicao: IBanda | null = null;
+  albumEmEdicao: IAlbum | null = null;
+  musicaEmEdicao: IMusica | null = null;
 
   carregando = false;
-  salvando = false;
   abaAtual = 0;
-
-  idBandaEdit: string | null = null;
-  idAlbumEdit: string | null = null;
-  idMusicaEdit: string | null = null;
-
-  bandaForm = this.formBuilder.group({
-    nome: ['', Validators.required],
-    generoMusical: ['', Validators.required],
-    anoFormacao: [new Date().getFullYear(), [Validators.required, Validators.min(1900)]],
-    paisOrigem: ['', Validators.required],
-    imagemPromocionalUrl: ['', Validators.required],
-    biografia: ['', Validators.required]
-  });
-
-  albumForm = this.formBuilder.group({
-    bandaId: ['', Validators.required],
-    titulo: ['', Validators.required],
-    anoLancamento: [new Date().getFullYear(), [Validators.required, Validators.min(1900)]],
-    tipo: ['COMPLETO' as TipoAlbum, Validators.required],
-    imagemCapaUrl: ['', Validators.required]
-  });
-
-  musicaForm = this.formBuilder.group({
-    bandaId: ['', Validators.required],
-    albumId: [{ value: '', disabled: true }, Validators.required],
-    titulo: ['', Validators.required],
-    numeroFaixa: [1, [Validators.required, Validators.min(1)]],
-    duracaoSegundos: [180, [Validators.required, Validators.min(1)]],
-    explicito: [false]
-  });
 
   ngOnInit() {
     this.carregando = true;
 
-    this.carregarCadastrosBanda();
-    this.carregarCadastrosAlbuns();
-    this.carregarCadastrosMusicas();
+    this.carregarBandas();
+    this.carregarAlbuns();
+    this.carregarMusicas();
   }
 
   ngOnDestroy() {
@@ -103,7 +63,8 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  private carregarCadastrosBanda() {
+  // PÚBLICOS: o template chama (salvo)="carregarBandas()" etc.
+  carregarBandas() {
     this.bandaService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -118,7 +79,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarCadastrosAlbuns() {
+  carregarAlbuns() {
     this.albumService
       .getAll()
       .pipe(takeUntil(this.destroy$))
@@ -133,7 +94,7 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
-  private carregarCadastrosMusicas() {
+  carregarMusicas() {
     this.musicaService
       .getAll()
       .pipe(
@@ -151,215 +112,30 @@ export class CentralCadastrosComponent implements OnInit, OnDestroy {
       });
   }
 
+  // Lê ?tipo=banda&id=1 da URL e decide qual filho recebe o item em edição
   private carregarEdicao() {
     const tipo = this.route.snapshot.queryParamMap.get('tipo');
     const id = this.route.snapshot.queryParamMap.get('id');
 
-    if (tipo === 'banda' && id) {
-      this.carregarBandaParaEdicao(id);
-    } else if (tipo === 'album' && id) {
-      this.carregarAlbumParaEdicao(id);
-    } else if (tipo === 'musica' && id) {
-      this.carregarMusicaParaEdicao(id);
-    }
-  }
-
-  aoSelecionarBandaNaMusica(bandaId: string) {
-    this.albunsDaBandaSelecionada = this.albuns.filter(a => a.bandaId === bandaId);
-
-    this.musicaForm.controls.albumId.setValue('');
-
-    if (this.albunsDaBandaSelecionada.length > 0) {
-      this.musicaForm.controls.albumId.enable();
-    } else {
-      this.musicaForm.controls.albumId.disable();
-    }
-  }
-
-  private carregarBandaParaEdicao(id: string) {
-    const banda = this.bandas.find(b => b.id === id);
-    if (!banda) {
+    if (!id) {
       return;
     }
 
-    this.abaAtual = 0;
-    this.idBandaEdit = banda.id;
-    this.bandaForm.patchValue({
-      nome: banda.nome,
-      generoMusical: banda.generoMusical,
-      anoFormacao: banda.anoFormacao,
-      paisOrigem: banda.paisOrigem,
-      imagemPromocionalUrl: banda.imagemPromocionalUrl,
-      biografia: banda.biografia
-    });
-  }
-
-  private carregarAlbumParaEdicao(id: string) {
-    const album = this.albuns.find(a => a.id === id);
-    if (!album) {
-      return;
+    if (tipo === 'banda') {
+      this.bandaEmEdicao = this.bandas.find(b => b.id === id) ?? null;
+      if (this.bandaEmEdicao) {
+        this.abaAtual = 0;
+      }
+    } else if (tipo === 'album') {
+      this.albumEmEdicao = this.albuns.find(a => a.id === id) ?? null;
+      if (this.albumEmEdicao) {
+        this.abaAtual = 1;
+      }
+    } else if (tipo === 'musica') {
+      this.musicaEmEdicao = this.musicas.find(m => m.id === id) ?? null;
+      if (this.musicaEmEdicao) {
+        this.abaAtual = 2;
+      }
     }
-
-    this.abaAtual = 1;
-    this.idAlbumEdit = album.id;
-    this.albumForm.patchValue({
-      bandaId: album.bandaId,
-      titulo: album.titulo,
-      anoLancamento: album.anoLancamento,
-      tipo: album.tipo as TipoAlbum,
-      imagemCapaUrl: album.imagemCapaUrl
-    });
-    this.albumForm.controls.bandaId.disable();
-  }
-
-  private carregarMusicaParaEdicao(id: string) {
-    const musica = this.musicas.find(m => m.id === id);
-    if (!musica) {
-      return;
-    }
-
-    this.abaAtual = 2;
-    this.idMusicaEdit = musica.id;
-
-    const albumDaMusica = this.albuns.find(a => a.id === musica.albumId);
-    const bandaId = albumDaMusica?.bandaId ?? '';
-
-    if (bandaId) {
-      this.aoSelecionarBandaNaMusica(bandaId);
-    }
-
-    this.musicaForm.patchValue({
-      bandaId,
-      albumId: musica.albumId,
-      titulo: musica.titulo,
-      numeroFaixa: musica.numeroFaixa,
-      duracaoSegundos: musica.duracaoSegundos,
-      explicito: musica.explicito
-    });
-
-    this.musicaForm.controls.bandaId.disable();
-    this.musicaForm.controls.albumId.disable();
-  }
-
-  salvarBanda() {
-    if (this.bandaForm.invalid || this.salvando) {
-      return;
-    }
-
-    this.salvando = true;
-    const dados = this.bandaForm.getRawValue();
-    const banda: IBanda = {
-      id: this.idBandaEdit ?? '',
-      ...dados
-    };
-
-    const salvar$ = this.idBandaEdit ? this.bandaService.editar(banda) : this.bandaService.adicionar(banda);
-
-    salvar$
-      .pipe(
-        finalize(() => {
-          this.salvando = false;
-        }),
-        takeUntil(this.destroy$)
-      )
-      .subscribe({
-        next: () => {
-          if (this.idBandaEdit) {
-            this.notificacao.sucesso('Banda editada com sucesso!');
-            this.router.navigate(['/admin/catalogo-geral']);
-          } else {
-            this.notificacao.sucesso('Banda cadastrada com sucesso!');
-            this.bandaForm.reset({ anoFormacao: new Date().getFullYear() });
-            this.carregarCadastrosBanda();
-          }
-        },
-        error: () => this.notificacao.erro('Erro ao salvar banda.')
-      });
-  }
-
-  salvarAlbum() {
-    if (this.albumForm.invalid || this.salvando) {
-      return;
-    }
-
-    this.salvando = true;
-    const dados = this.albumForm.getRawValue();
-    const album: IAlbum = {
-      id: this.idAlbumEdit ?? '',
-      ...dados
-    };
-
-    const salvar$ = this.idAlbumEdit
-      ? this.albumService.editar(album)
-      : this.albumService.adicionar(album);
-
-    salvar$
-      .pipe(
-        finalize(() => {
-          this.salvando = false;
-        }),
-        takeUntil(this.destroy$)
-      )
-      .subscribe({
-        next: () => {
-          if (this.idAlbumEdit) {
-            this.notificacao.sucesso('Álbum atualizado com sucesso!');
-            this.router.navigate(['/admin/painel-recentes']);
-          } else {
-            this.notificacao.sucesso('Álbum cadastrado com sucesso!');
-            this.albumForm.reset({ anoLancamento: new Date().getFullYear(), tipo: 'COMPLETO' });
-            this.carregarCadastrosAlbuns();
-          }
-        },
-        error: () => this.notificacao.erro('Erro ao salvar álbum.')
-      });
-  }
-
-  salvarMusica() {
-    if (this.musicaForm.invalid || this.salvando) {
-      return;
-    }
-
-    this.salvando = true;
-    const dados = this.musicaForm.getRawValue();
-    const musica: IMusica = {
-      id: this.idMusicaEdit ?? '',
-      albumId: dados.albumId,
-      titulo: dados.titulo,
-      numeroFaixa: dados.numeroFaixa,
-      duracaoSegundos: dados.duracaoSegundos,
-      explicito: dados.explicito
-    };
-
-    const salvar$ = this.idMusicaEdit
-      ? this.musicaService.editar(musica)
-      : this.musicaService.adicionar(musica);
-
-    salvar$
-      .pipe(
-        finalize(() => {
-          this.salvando = false;
-        }),
-        takeUntil(this.destroy$)
-      )
-      .subscribe({
-        next: () => {
-          if (this.idMusicaEdit) {
-            this.notificacao.sucesso('Música atualizada com sucesso!');
-            this.router.navigate(['/admin/catalogo-geral']);
-          } else {
-            this.notificacao.sucesso('Música cadastrada com sucesso!');
-            this.musicaForm.reset({ numeroFaixa: 1, duracaoSegundos: 180, explicito: false });
-            this.albunsDaBandaSelecionada = [];
-            this.musicaForm.controls.albumId.disable();
-            this.carregarCadastrosMusicas();
-          }
-        },
-        error: () => this.notificacao.erro('Erro ao salvar música.')
-      });
-  }
-
-  cancelarEdicao() {
-    this.router.navigate(['/admin/painel-recentes']);
   }
 }
