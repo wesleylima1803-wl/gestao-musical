@@ -135,7 +135,7 @@ export class MusicaFormComponent implements OnInit, OnDestroy {
         next: () => {
           if (this.musica) {
             this.notificacao.sucesso('Música atualizada com sucesso!');
-            this.router.navigate(['/admin/catalogo-geral']);
+            this.router.navigate(['/admin/painel-recentes']);
           } else {
             this.notificacao.sucesso('Música cadastrada com sucesso!');
             this.musicaForm.reset({ numeroFaixa: 1, duracaoSegundos: 180, explicito: false });

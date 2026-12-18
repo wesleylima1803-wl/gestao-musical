@@ -98,7 +98,7 @@ export class BandaFormComponent implements OnInit, OnDestroy {
         next: () => {
           if (this.banda) {
             this.notificacao.sucesso('Banda editada com sucesso!');
-            this.router.navigate(['/admin/catalogo-geral']);
+            this.router.navigate(['/admin/painel-recentes']);
           } else {
             this.notificacao.sucesso('Banda cadastrada com sucesso!');
             this.bandaForm.reset({ anoFormacao: this.anoAtual });

@@ -62,7 +62,7 @@ export class CatalogoMusicaService {
       delay(500),
       map(() => {
         musica.id = String(this.proximoId++);
-        this.musicas.push(musica);
+        this.musicas.unshift(musica);
       })
     );
   }
