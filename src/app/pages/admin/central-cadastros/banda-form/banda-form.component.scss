@@ -18,17 +18,6 @@
   justify-content: flex-end;
   gap: 12px;
   margin-top: 8px;
-
-  // evita o botão "encolher" quando o texto vira spinner
-  button[type='submit'] {
-    min-width: 170px;
-  }
-
-  // spinner visível dentro do botão azul (ajuste a cor se o seu tema for outro)
-  button[type='submit'] mat-spinner {
-    margin: 0 auto;
-    --mdc-circular-progress-active-indicator-color: #fff;
-  }
 }
 
 @media (max-width: 768px) {

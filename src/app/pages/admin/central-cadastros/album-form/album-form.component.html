@@ -2,7 +2,6 @@
   @if (salvando) {
     <mat-progress-bar mode="indeterminate"></mat-progress-bar>
   }
-
   <mat-card-content>
     <form [formGroup]="albumForm" (ngSubmit)="salvar()" class="form-grid">
       <mat-form-field>
@@ -62,7 +61,7 @@
           @if (salvando) {
             <mat-spinner diameter="20"></mat-spinner>
           } @else {
-            {{ album ? 'Salvar Alterações' : 'Cadastrar Álbum' }}
+            {{ album ? 'Editar Álbum' : 'Cadastrar Álbum' }}
           }
         </button>
       </div>
